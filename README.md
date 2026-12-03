@@ -56,9 +56,8 @@
     ├── app.js                    # 服务入口
     ├── .env                      # 数据库与 LLM 配置（不提交 Git）
     ├── config/yao_db.js          # MySQL 连接池
-    ├── controllers/              # 控制器
+    ├── controllers/              # 控制器（直接使用连接池访问数据）
     ├── middleware/yao_auth.js    # token 鉴权
-    ├── models/                   # （数据访问由控制器直接使用连接池）
     ├── routes/yao_apiRoutes.js   # 全部路由
     ├── utils/                    # 统一响应 / token 工具
     ├── sql/yao_init.sql          # 建库建表 + 测试数据（可重建）
