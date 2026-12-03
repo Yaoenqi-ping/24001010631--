@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 云音乐后台</title>
+  <link rel="stylesheet" href="../css/yao_common.css">
+  <link rel="stylesheet" href="../css/yao_admin.css">
+</head>
+<body class="yao_admin_body">
+  <div class="yao_admin_layout">
+    <aside class="yao_admin_side" id="yao_admin_side"></aside>
+    <section class="yao_admin_main">
+      <div class="yao_admin_topbar" id="yao_admin_topbar"></div>
+
+      <div class="yao_admin_panel">
+        <div class="yao_admin_toolbar">
+          <input class="yao_input" id="yao_userSearch" type="text" placeholder="搜索用户名 / 昵称 / 邮箱">
+          <button class="yao_btn yao_btn--gray" id="yao_userSearchBtn" type="button" style="height:34px;border-radius:17px">搜索</button>
+          <button class="yao_btn" id="yao_userAddBtn" type="button" style="height:34px;padding:0 18px;font-size:13px;border-radius:17px">+ 新增用户</button>
+          <span style="margin-left:auto;font-size:12px;color:#999">共 <strong id="yao_userTotal">0</strong> 条</span>
+        </div>
+
+        <table class="yao_admin_table">
+          <thead>
+            <tr><th>ID</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="yao_userTbody"><tr><td colspan="8" class="yao_admin_empty">加载中…</td></tr></tbody>
+        </table>
+        <div class="yao_admin_pager" id="yao_userPager"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="yao_admin_modal" id="yao_admin_modal">
+    <div class="yao_admin_modal_box">
+      <div class="yao_admin_modal_head">
+        <h3 id="yao_modalTitle">新增用户</h3>
+        <button class="yao_admin_modal_close" type="button" onclick="window.yao_adminCloseModal()">×</button>
+      </div>
+      <form id="yao_userForm">
+        <div class="yao_admin_form_row"><label>用户名（3-20 位字母、数字或下划线）</label><input class="yao_input" id="yao_formUsername" type="text" maxlength="20"></div>
+        <div class="yao_admin_form_row"><label>密码（编辑时留空表示不修改）</label><input class="yao_input" id="yao_formPassword" type="password" placeholder="不少于 6 位"></div>
+        <div class="yao_admin_form_row"><label>昵称</label><input class="yao_input" id="yao_formNickname" type="text" maxlength="50"></div>
+        <div class="yao_admin_form_row"><label>邮箱</label><input class="yao_input" id="yao_formEmail" type="email"></div>
+        <div class="yao_admin_form_row"><label>角色</label>
+          <select class="yao_input" id="yao_formRole"><option value="0">普通用户</option><option value="1">管理员</option></select>
+        </div>
+        <div class="yao_admin_form_row"><label>状态</label>
+          <select class="yao_input" id="yao_formStatus"><option value="1">正常</option><option value="0">禁用</option></select>
+        </div>
+        <div class="yao_form_tip" id="yao_formTip"></div>
+        <div class="yao_admin_modal_ftr">
+          <button class="yao_btn yao_btn--gray" type="button" onclick="window.yao_adminCloseModal()">取消</button>
+          <button class="yao_btn" type="submit" id="yao_formSave">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.YAO_PREFIX = '../';
+    window.YAO_NO_PLAYER = true;
+    window.YAO_ADMIN_PAGE = 'user.html';
+    window.YAO_ADMIN_TITLE = '用户管理';
+  </script>
+  <script src="../js/yao_common.js"></script>
+  <script src="../js/yao_admin_common.js"></script>
+  <script src="../js/yao_admin_user.js"></script>
+</body>
+</html>

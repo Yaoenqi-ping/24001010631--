@@ -1,0 +1,451 @@
+/* 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash */
+/* 后台管理样式：侧边栏、统计卡片、ECharts 容器、数据表格、弹窗 */
+
+body.yao_admin_body {
+  min-width: 1100px;
+  background: #f0f2f5;
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+}
+
+.yao_admin_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 侧边栏 */
+.yao_admin_side {
+  width: 212px;
+  background: #1f1f1f;
+  color: #bbb;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.yao_admin_logo {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-bottom: 1px solid #333;
+  color: #fff;
+  font-size: 16px;
+}
+
+.yao_admin_logo img {
+  width: 30px;
+  height: 30px;
+}
+
+.yao_admin_menu {
+  padding: 14px 10px;
+  flex: 1;
+}
+
+.yao_admin_menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 6px;
+  color: #b5b5b5;
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 4px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.yao_admin_menu a:hover {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.yao_admin_menu a.is-active {
+  background: #c20c0c;
+  color: #fff;
+}
+
+.yao_admin_side_ftr {
+  padding: 16px 20px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  color: #888;
+  line-height: 1.9;
+}
+
+.yao_admin_side_ftr a {
+  color: #bbb;
+}
+
+.yao_admin_side_ftr a:hover {
+  color: #fff;
+}
+
+/* 主区域 */
+.yao_admin_main {
+  flex: 1;
+  margin-left: 212px;
+  padding: 20px 26px 46px;
+  min-width: 0;
+}
+
+.yao_admin_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.yao_admin_title {
+  font-size: 20px;
+  color: #222;
+}
+
+.yao_admin_title small {
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+.yao_admin_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #666;
+}
+
+.yao_admin_avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #c20c0c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* 统计卡片 */
+.yao_admin_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.yao_admin_card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.yao_admin_card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.yao_admin_card::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  top: -24px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(194, 12, 12, 0.08);
+}
+
+.yao_admin_card_label {
+  font-size: 13px;
+  color: #888;
+}
+
+.yao_admin_card_value {
+  font-size: 30px;
+  color: #222;
+  margin: 8px 0 2px;
+  font-weight: bold;
+}
+
+.yao_admin_card_sub {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* 图表 */
+.yao_admin_charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.yao_admin_chart_card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 18px 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.yao_admin_chart_title {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 6px;
+  padding-left: 8px;
+  border-left: 3px solid #c20c0c;
+}
+
+.yao_admin_chart {
+  width: 100%;
+  height: 300px;
+}
+
+.yao_admin_chart--wide {
+  grid-column: 1 / -1;
+}
+
+/* 面板与表格 */
+.yao_admin_panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.yao_admin_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.yao_admin_toolbar .yao_input {
+  width: 240px;
+  height: 34px;
+}
+
+.yao_admin_toolbar .yao_btn {
+  height: 34px;
+  padding: 0 18px;
+  font-size: 13px;
+  border-radius: 17px;
+}
+
+.yao_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.yao_admin_table th {
+  background: #fafafa;
+  color: #777;
+  font-weight: normal;
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.yao_admin_table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f2f2f2;
+  color: #444;
+  vertical-align: middle;
+}
+
+.yao_admin_table tr:hover td {
+  background: #fcf7f7;
+}
+
+.yao_admin_table .yao_cell_title {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yao_admin_cover_dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.yao_admin_op {
+  display: flex;
+  gap: 12px;
+}
+
+.yao_admin_op a {
+  color: #3a6ea5;
+  cursor: pointer;
+}
+
+.yao_admin_op a:hover {
+  color: #c20c0c;
+  text-decoration: underline;
+}
+
+.yao_admin_op a.is-danger {
+  color: #c20c0c;
+}
+
+.yao_tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: #f0f0f0;
+  color: #666;
+}
+
+.yao_tag--red {
+  background: #fdecec;
+  color: #c20c0c;
+}
+
+.yao_tag--green {
+  background: #e8f7ef;
+  color: #2f9e6f;
+}
+
+.yao_tag--gray {
+  background: #f0f0f0;
+  color: #999;
+}
+
+/* 弹窗 */
+.yao_admin_modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+}
+
+.yao_admin_modal.is-show {
+  display: flex;
+}
+
+.yao_admin_modal_box {
+  width: 520px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px 26px;
+  animation: yao_modal_in 0.25s ease;
+}
+
+@keyframes yao_modal_in {
+  from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.yao_admin_modal_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.yao_admin_modal_head h3 {
+  font-size: 17px;
+  color: #222;
+}
+
+.yao_admin_modal_close {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.yao_admin_modal_close:hover {
+  color: #c20c0c;
+}
+
+.yao_admin_form_row {
+  margin-bottom: 14px;
+}
+
+.yao_admin_form_row label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.yao_admin_form_row .yao_input,
+.yao_admin_form_row .yao_textarea {
+  width: 100%;
+}
+
+.yao_admin_form_row select.yao_input {
+  height: 38px;
+}
+
+.yao_admin_modal_ftr {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.yao_admin_empty {
+  text-align: center;
+  color: #aaa;
+  padding: 40px 0;
+}
+
+.yao_admin_pager {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.yao_admin_pager button {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.yao_admin_pager button.is-active {
+  background: #c20c0c;
+  border-color: #c20c0c;
+  color: #fff;
+}
+
+.yao_admin_pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

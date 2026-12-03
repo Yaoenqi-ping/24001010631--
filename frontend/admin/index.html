@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据仪表盘 - 云音乐后台</title>
+  <link rel="stylesheet" href="../css/yao_common.css">
+  <link rel="stylesheet" href="../css/yao_admin.css">
+</head>
+<body class="yao_admin_body">
+  <div class="yao_admin_layout">
+    <aside class="yao_admin_side" id="yao_admin_side"></aside>
+    <section class="yao_admin_main">
+      <div class="yao_admin_topbar" id="yao_admin_topbar"></div>
+
+      <div class="yao_admin_cards" id="yao_admin_cards">
+        <div class="yao_admin_card"><div class="yao_admin_card_label">用户总数</div><div class="yao_admin_card_value" id="yao_cardUser">--</div><div class="yao_admin_card_sub">yao_user</div></div>
+        <div class="yao_admin_card"><div class="yao_admin_card_label">歌单总数</div><div class="yao_admin_card_value" id="yao_cardPlaylist">--</div><div class="yao_admin_card_sub">yao_playlist</div></div>
+        <div class="yao_admin_card"><div class="yao_admin_card_label">歌曲总数</div><div class="yao_admin_card_value" id="yao_cardSong">--</div><div class="yao_admin_card_sub">yao_song</div></div>
+        <div class="yao_admin_card"><div class="yao_admin_card_label">评论总数</div><div class="yao_admin_card_value" id="yao_cardComment">--</div><div class="yao_admin_card_sub">yao_comment</div></div>
+      </div>
+
+      <div class="yao_admin_charts">
+        <div class="yao_admin_chart_card">
+          <div class="yao_admin_chart_title">各分类歌单数量</div>
+          <div class="yao_admin_chart" id="yao_chartPie"></div>
+        </div>
+        <div class="yao_admin_chart_card">
+          <div class="yao_admin_chart_title">播放量 Top5 歌单</div>
+          <div class="yao_admin_chart" id="yao_chartBar"></div>
+        </div>
+        <div class="yao_admin_chart_card yao_admin_chart--wide">
+          <div class="yao_admin_chart_title">近 7 天新增歌单趋势</div>
+          <div class="yao_admin_chart" id="yao_chartLine"></div>
+        </div>
+      </div>
+
+      <div class="yao_admin_panel">
+        <div class="yao_admin_chart_title">快捷入口</div>
+        <div class="yao_link_grid" style="margin-top:12px">
+          <a href="playlist.html">歌单管理 CRUD</a>
+          <a href="song.html">歌曲管理 CRUD</a>
+          <a href="user.html">用户管理 CRUD</a>
+          <a href="../index.html">返回前台首页</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.YAO_PREFIX = '../';
+    window.YAO_NO_PLAYER = true;
+    window.YAO_ADMIN_PAGE = 'index.html';
+    window.YAO_ADMIN_TITLE = '数据仪表盘';
+  </script>
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/yao_common.js"></script>
+  <script src="../js/yao_admin_common.js"></script>
+  <script src="../js/yao_admin_dashboard.js"></script>
+</body>
+</html>

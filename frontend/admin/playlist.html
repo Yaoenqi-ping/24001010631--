@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌单管理 - 云音乐后台</title>
+  <link rel="stylesheet" href="../css/yao_common.css">
+  <link rel="stylesheet" href="../css/yao_admin.css">
+</head>
+<body class="yao_admin_body">
+  <div class="yao_admin_layout">
+    <aside class="yao_admin_side" id="yao_admin_side"></aside>
+    <section class="yao_admin_main">
+      <div class="yao_admin_topbar" id="yao_admin_topbar"></div>
+
+      <div class="yao_admin_panel">
+        <div class="yao_admin_toolbar">
+          <input class="yao_input" id="yao_plSearch" type="text" placeholder="搜索歌单标题 / 标签">
+          <button class="yao_btn yao_btn--gray" id="yao_plSearchBtn" type="button" style="height:34px;border-radius:17px">搜索</button>
+          <button class="yao_btn" id="yao_plAddBtn" type="button" style="height:34px;padding:0 18px;font-size:13px;border-radius:17px">+ 新增歌单</button>
+          <span style="margin-left:auto;font-size:12px;color:#999">共 <strong id="yao_plTotal">0</strong> 条</span>
+        </div>
+
+        <table class="yao_admin_table">
+          <thead>
+            <tr><th>ID</th><th>歌单标题</th><th>分类</th><th>播放量</th><th>创建时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="yao_plTbody"><tr><td colspan="6" class="yao_admin_empty">加载中…</td></tr></tbody>
+        </table>
+        <div class="yao_admin_pager" id="yao_plPager"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="yao_admin_modal" id="yao_admin_modal">
+    <div class="yao_admin_modal_box">
+      <div class="yao_admin_modal_head">
+        <h3 id="yao_modalTitle">新增歌单</h3>
+        <button class="yao_admin_modal_close" type="button" onclick="window.yao_adminCloseModal()">×</button>
+      </div>
+      <form id="yao_plForm">
+        <div class="yao_admin_form_row"><label>歌单标题</label><input class="yao_input" id="yao_formTitle" type="text" maxlength="100"></div>
+        <div class="yao_admin_form_row"><label>所属分类</label><select class="yao_input" id="yao_formCategory"></select></div>
+        <div class="yao_admin_form_row"><label>封面渐变（CSS background 值）</label><input class="yao_input" id="yao_formCover" type="text" placeholder="linear-gradient(135deg,#f3b0a2 0%,#a33b2c 100%)"></div>
+        <div class="yao_admin_form_row"><label>播放量</label><input class="yao_input" id="yao_formPlayCount" type="number" min="0" value="0"></div>
+        <div class="yao_admin_form_row"><label>标签（逗号分隔）</label><input class="yao_input" id="yao_formTags" type="text" placeholder="经典,回忆,华语"></div>
+        <div class="yao_admin_form_row"><label>歌单简介</label><textarea class="yao_textarea" id="yao_formDesc" maxlength="255"></textarea></div>
+        <div class="yao_form_tip" id="yao_formTip"></div>
+        <div class="yao_admin_modal_ftr">
+          <button class="yao_btn yao_btn--gray" type="button" onclick="window.yao_adminCloseModal()">取消</button>
+          <button class="yao_btn" type="submit" id="yao_formSave">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.YAO_PREFIX = '../';
+    window.YAO_NO_PLAYER = true;
+    window.YAO_ADMIN_PAGE = 'playlist.html';
+    window.YAO_ADMIN_TITLE = '歌单管理';
+  </script>
+  <script src="../js/yao_common.js"></script>
+  <script src="../js/yao_admin_common.js"></script>
+  <script src="../js/yao_admin_playlist.js"></script>
+</body>
+</html>
