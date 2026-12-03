@@ -442,6 +442,8 @@
 
   /* ==================== 返回顶部 ==================== */
   function yao_mountBackTop() {
+    // 首页已有自己的返回顶部按钮，避免重复
+    if (document.getElementById('yao_ne_topBtn')) return;
     var yao_btn = document.createElement('button');
     yao_btn.className = 'yao_back_top';
     yao_btn.type = 'button';
