@@ -8,7 +8,7 @@ const mysql = require('mysql2/promise');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 // 业务数据库连接池
-const yuan_pool = mysql.createPool({
+const yao_pool = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
@@ -19,4 +19,4 @@ const yuan_pool = mysql.createPool({
   dateStrings: true
 });
 
-module.exports = { yuan_pool };
+module.exports = { yao_pool };

@@ -8,3 +8,10 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# IDE 预览分享包（自动生成，不提交）
+.trae-html-share-packages/
+
+# 课程材料与报告文档（单独提交，不入源码仓库）
+*.doc
+*.docx
