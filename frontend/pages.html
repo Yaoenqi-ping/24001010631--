@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网易云音乐页面的制作与模仿 · 药恩祈 24001010631</title>
+  <link rel="stylesheet" href="css/yao_main.css">
+</head>
+<body class="yao_body">
+  <!-- canvas 背景动画 -->
+  <canvas id="yao_bg_canvas" class="yao_bg_canvas"></canvas>
+
+  <div class="yao_wrap">
+    <header class="yao_header">
+      <div class="yao_brand">YAO<span class="yao_brand_dot">·</span>MUSIC</div>
+      <div class="yao_header_time">网页设计课程项目</div>
+    </header>
+
+    <main>
+      <section class="yao_hero">
+        <p class="yao_hero_tag">全栈 Web 项目</p>
+        <h1 class="yao_hero_title">网易云音乐页面的制作与模仿</h1>
+        <p class="yao_hero_sub">发现音乐 · 视觉复刻 · 纯原生实现</p>
+
+        <div class="yao_meta">
+          <div class="yao_meta_item">姓名：<strong>药恩祈</strong></div>
+          <div class="yao_meta_item">学号：<strong>24001010631</strong></div>
+          <div class="yao_meta_item">项目类别：<strong>模仿</strong></div>
+        </div>
+      </section>
+
+      <section class="yao_nav_section">
+        <h2 class="yao_section_title">页面导航</h2>
+        <p class="yao_section_tip">以下是已完成页面入口，点击卡片即可访问。</p>
+
+        <div class="yao_card_list">
+          <a class="yao_card" href="index.html">
+            <div class="yao_card_index">PAGE 01</div>
+            <div class="yao_card_title">发现音乐（首页）</div>
+            <div class="yao_card_desc">高保真还原网易云音乐发现页：顶栏、轮播、热门推荐、榜单、右侧栏与播放条。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="playlist.html">
+            <div class="yao_card_index">PAGE 02</div>
+            <div class="yao_card_title">歌单广场</div>
+            <div class="yao_card_desc">按华语 / 流行 / 摇滚 / 民谣 / 电子分类筛选，分页加载真实歌单数据。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="detail.html?id=1">
+            <div class="yao_card_index">PAGE 03</div>
+            <div class="yao_card_title">歌单详情</div>
+            <div class="yao_card_desc">通过 URL 参数 ?id= 加载歌单、歌曲列表、评论区与 AI 乐评生成。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="song.html?id=1">
+            <div class="yao_card_index">PAGE 04</div>
+            <div class="yao_card_title">歌曲详情</div>
+            <div class="yao_card_desc">展示歌词、歌曲信息与相似歌曲，可加入模拟播放器播放。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="search.html">
+            <div class="yao_card_index">PAGE 05</div>
+            <div class="yao_card_title">搜索结果</div>
+            <div class="yao_card_desc">关键词搜索歌单与歌曲，支持类型切换与本地搜索历史。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="ai.html">
+            <div class="yao_card_index">PAGE 06</div>
+            <div class="yao_card_title">AI 音乐推荐官</div>
+            <div class="yao_card_desc">输入心情或场景，由大模型生成歌单推荐与推荐理由（LLM 创新页）。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="login.html">
+            <div class="yao_card_index">PAGE 07</div>
+            <div class="yao_card_title">登录</div>
+            <div class="yao_card_desc">用户名密码登录 + 图形验证码，成功后保存 token 并跳回原页面。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="register.html">
+            <div class="yao_card_index">PAGE 08</div>
+            <div class="yao_card_title">注册</div>
+            <div class="yao_card_desc">用户名唯一性校验、密码强度校验与邮箱格式校验。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="profile.html">
+            <div class="yao_card_index">PAGE 09</div>
+            <div class="yao_card_title">个人中心</div>
+            <div class="yao_card_desc">展示用户信息、我创建的歌单、我的评论与本地收藏。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="about.html">
+            <div class="yao_card_index">PAGE 10</div>
+            <div class="yao_card_title">关于项目</div>
+            <div class="yao_card_desc">项目定位、技术栈、页面清单、接口与评分项完成情况说明。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="database.html">
+            <div class="yao_card_index">PAGE 11</div>
+            <div class="yao_card_title">数据库连接测试</div>
+            <div class="yao_card_desc">输入 MySQL 用户名与密码，验证数据库连接是否成功。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+
+          <a class="yao_card" href="admin/index.html">
+            <div class="yao_card_index">PAGE 12</div>
+            <div class="yao_card_title">后台管理</div>
+            <div class="yao_card_desc">ECharts 数据仪表盘 + 歌单 / 歌曲 / 用户三实体 CRUD（需管理员登录）。</div>
+            <div class="yao_card_arrow">进入页面 →</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="yao_footer">药恩祈 · 24001010631 · 网易云音乐页面的制作与模仿 © 2026</footer>
+  </div>
+
+  <script src="js/yao_index.js"></script>
+</body>
+</html>

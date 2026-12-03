@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 云音乐</title>
+  <link rel="stylesheet" href="css/yao_common.css">
+</head>
+<body class="yao_page_body">
+  <div id="yao_hdr"></div>
+
+  <main class="yao_page_main">
+    <div class="yao_auth_wrap">
+      <div class="yao_auth_logo">
+        <img src="images/yao_icon_music.svg" alt="云音乐">
+        <span>注册云音乐账号</span>
+      </div>
+      <p class="yao_auth_sub">注册成功后自动登录，并跳转到个人中心</p>
+
+      <form id="yao_regForm" novalidate>
+        <div class="yao_form_row">
+          <label for="yao_regUser">用户名（3-20 位字母、数字或下划线）</label>
+          <input class="yao_input" id="yao_regUser" type="text" placeholder="例如 yao_music" autocomplete="username">
+        </div>
+
+        <div class="yao_form_row">
+          <label for="yao_regNick">昵称（选填）</label>
+          <input class="yao_input" id="yao_regNick" type="text" placeholder="展示在评论区的名字">
+        </div>
+
+        <div class="yao_form_row">
+          <label for="yao_regEmail">邮箱（选填）</label>
+          <input class="yao_input" id="yao_regEmail" type="email" placeholder="example@mail.com">
+        </div>
+
+        <div class="yao_form_row">
+          <label for="yao_regPwd">密码（不少于 6 位）</label>
+          <input class="yao_input" id="yao_regPwd" type="password" placeholder="请输入密码" autocomplete="new-password">
+        </div>
+
+        <div class="yao_form_row">
+          <label for="yao_regPwd2">确认密码</label>
+          <input class="yao_input" id="yao_regPwd2" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+        </div>
+
+        <div class="yao_form_row">
+          <label for="yao_regCode">图形验证码</label>
+          <div class="yao_captcha">
+            <input class="yao_input" id="yao_regCode" type="text" maxlength="4" placeholder="不区分大小写">
+            <canvas class="yao_captcha_canvas" id="yao_regCaptcha" width="118" height="38" title="点击刷新"></canvas>
+          </div>
+        </div>
+
+        <div class="yao_form_tip" id="yao_regTip"></div>
+
+        <button class="yao_btn" type="submit" style="width:100%" id="yao_regBtn">注 册</button>
+      </form>
+
+      <div class="yao_auth_extra">
+        <span>已有账号？<a href="login.html">直接登录</a></span>
+        <a href="index.html">返回首页</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="yao_ftr"></div>
+  <script src="js/yao_common.js"></script>
+  <script src="js/yao_register.js"></script>
+</body>
+</html>

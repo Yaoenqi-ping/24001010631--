@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 音乐推荐官 - 云音乐</title>
+  <link rel="stylesheet" href="css/yao_common.css">
+</head>
+<body class="yao_page_body">
+  <div id="yao_hdr"></div>
+
+  <main class="yao_page_main">
+    <div class="yao_page_wrap">
+      <div class="yao_ai_hero">
+        <h2>AI 音乐推荐官</h2>
+        <p>告诉我你此刻的心情或场景，例如「深夜写代码」「通勤地铁上」「周末大扫除」，AI 会为你挑选几首合适的歌，并说明推荐理由。</p>
+        <span class="yao_ai_mode">由后端 /api/ai/recommend 调用大模型（无 Key 时自动使用本地规则演示）</span>
+      </div>
+
+      <div class="yao_panel">
+        <div class="yao_crumb"><a href="index.html">首页</a> &gt; AI 音乐推荐官</div>
+        <h1 class="yao_page_title">描述你的场景 <small>越具体，推荐越贴合</small></h1>
+
+        <div class="yao_form_row">
+          <textarea class="yao_textarea" id="yao_aiMood" maxlength="100" placeholder="例如：周五晚上加班结束，想听一点放松又不太吵的歌"></textarea>
+        </div>
+
+        <div class="yao_ai_tags" id="yao_aiTags">
+          <span class="yao_ai_tag">深夜写代码</span>
+          <span class="yao_ai_tag">通勤地铁上</span>
+          <span class="yao_ai_tag">周末大扫除</span>
+          <span class="yao_ai_tag">失恋了想哭</span>
+          <span class="yao_ai_tag">跑步健身</span>
+          <span class="yao_ai_tag">午后看书</span>
+          <span class="yao_ai_tag">长途自驾</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="yao_btn" id="yao_aiSubmit" type="button">✨ 让 AI 为我推荐</button>
+          <span style="font-size:12px;color:#999">推荐 3-5 首，结果基于云村曲库与大模型生成</span>
+        </div>
+
+        <div class="yao_ai_result" id="yao_aiResult"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="yao_ftr"></div>
+  <script src="js/yao_common.js"></script>
+  <script src="js/yao_ai.js"></script>
+</body>
+</html>

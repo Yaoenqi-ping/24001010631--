@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 - 云音乐</title>
+  <link rel="stylesheet" href="css/yao_common.css">
+</head>
+<body class="yao_page_body">
+  <div id="yao_hdr"></div>
+
+  <main class="yao_page_main">
+    <div class="yao_page_wrap">
+      <div class="yao_panel">
+        <div class="yao_crumb"><a href="index.html">首页</a> &gt; 搜索</div>
+        <h1 class="yao_page_title">搜索 <small>歌单与歌曲均来自数据库</small></h1>
+
+        <form class="yao_search_box" id="yao_searchForm">
+          <input class="yao_input" id="yao_searchKw" type="text" placeholder="输入歌单名、歌曲名、歌手或专辑，回车搜索" autocomplete="off">
+          <button class="yao_btn" type="submit">搜索</button>
+        </form>
+
+        <div class="yao_search_history" id="yao_searchHistory"></div>
+
+        <div class="yao_search_tabs" id="yao_searchTabs">
+          <span class="yao_search_tab is-active" data-yao-type="all">综合</span>
+          <span class="yao_search_tab" data-yao-type="playlist">歌单</span>
+          <span class="yao_search_tab" data-yao-type="song">歌曲</span>
+        </div>
+
+        <div id="yao_searchResult">
+          <div class="yao_empty">输入关键词，开始搜索云村曲库</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="yao_ftr"></div>
+  <script src="js/yao_common.js"></script>
+  <script src="js/yao_search.js"></script>
+</body>
+</html>

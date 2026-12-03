@@ -1,60 +1,442 @@
 <!DOCTYPE html>
-<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>校园二手交易平台 · 药恩祈 24001010631</title>
-  <link rel="stylesheet" href="css/yuan_main.css">
+  <title>网易云音乐 - 发现音乐（模仿页）</title>
+  <link rel="stylesheet" href="css/yao_common.css">
+  <link rel="stylesheet" href="css/yao_netease.css">
 </head>
-<body class="yuan_body">
-  <!-- canvas 背景动画 -->
-  <canvas id="yuan_bg_canvas" class="yuan_bg_canvas"></canvas>
+<body class="yao_ne_body">
+  <!-- ================= 顶部导航 ================= -->
+  <header class="yao_ne_topbar">
+    <div class="yao_ne_wrap yao_ne_topbar_inner">
+      <a class="yao_ne_logo" href="index.html">
+        <span class="yao_ne_logo_icon">♪</span>
+        <span class="yao_ne_logo_text">网易云音乐</span>
+      </a>
 
-  <div class="yuan_wrap">
-    <header class="yuan_header">
-      <div class="yuan_brand">YUAN<span class="yuan_brand_dot">·</span>CAMPUS</div>
-      <div class="yuan_header_time">网页设计课程项目</div>
-    </header>
+      <nav class="yao_ne_nav">
+        <a class="yao_ne_nav_item yao_ne_nav_item--active" href="index.html">发现音乐</a>
+        <a class="yao_ne_nav_item" href="playlist.html">歌单广场</a>
+        <a class="yao_ne_nav_item yao_ne_nav_item--dot" href="search.html">搜索</a>
+        <a class="yao_ne_nav_item" href="ai.html">AI 推荐</a>
+        <a class="yao_ne_nav_item" href="profile.html">我的音乐</a>
+        <a class="yao_ne_nav_item" href="about.html">关于项目</a>
+        <a class="yao_ne_nav_item" href="admin/index.html">后台管理</a>
+      </nav>
 
-    <main>
-      <section class="yuan_hero">
-        <p class="yuan_hero_tag">全栈 Web 项目</p>
-        <h1 class="yuan_hero_title">校园二手交易平台</h1>
-        <p class="yuan_hero_sub">闲置流转 · 绿色校园 · 低碳生活</p>
+      <div class="yao_ne_topbar_right">
+        <form class="yao_ne_search" id="yao_ne_searchForm">
+          <span class="yao_ne_search_icon"></span>
+          <input class="yao_ne_search_input" id="yao_ne_searchKw" type="text" placeholder="周杰伦 晴天 孤勇者" autocomplete="off">
+        </form>
+        <a class="yao_ne_creator" href="admin/index.html">创作者中心</a>
+        <a class="yao_ne_avatar" href="profile.html" title="个人中心"></a>
+      </div>
+    </div>
+  </header>
 
-        <div class="yuan_meta">
-          <div class="yuan_meta_item">姓名：<strong>药恩祈</strong></div>
-          <div class="yuan_meta_item">学号：<strong>24001010631</strong></div>
-          <div class="yuan_meta_item">项目类别：<strong>自选</strong></div>
+  <!-- ================= 红色二级导航 ================= -->
+  <nav class="yao_ne_subnav">
+    <div class="yao_ne_wrap yao_ne_subnav_inner">
+      <a class="yao_ne_subnav_item yao_ne_subnav_item--active" href="index.html">推荐</a>
+      <a class="yao_ne_subnav_item" href="playlist.html">排行榜</a>
+      <a class="yao_ne_subnav_item" href="playlist.html">歌单</a>
+      <a class="yao_ne_subnav_item" href="ai.html">AI 电台</a>
+      <a class="yao_ne_subnav_item" href="search.html">歌手</a>
+      <a class="yao_ne_subnav_item" href="playlist.html">新碟上架</a>
+    </div>
+  </nav>
+
+  <!-- ================= 轮播横幅 ================= -->
+  <section class="yao_ne_banner" id="yao_ne_banner">
+    <div class="yao_ne_wrap yao_ne_banner_inner">
+      <div class="yao_ne_slides">
+        <div class="yao_ne_slide yao_ne_slide--1 is-active">
+          <div class="yao_ne_slide_text">
+            <span class="yao_ne_slide_kicker">25th ANNIVERSARY</span>
+            <span class="yao_ne_slide_title">VINIDA&nbsp;WONG</span>
+            <span class="yao_ne_slide_no">25<sup>th</sup></span>
+            <span class="yao_ne_slide_desc">王心凌 · 出道二十五周年纪念单曲</span>
+          </div>
+        </div>
+
+        <div class="yao_ne_slide yao_ne_slide--2">
+          <div class="yao_ne_slide_text">
+            <span class="yao_ne_slide_kicker">周传雄 全新单曲</span>
+            <span class="yao_ne_slide_title">相见恨早</span>
+            <span class="yao_ne_slide_desc">Str Chou · 2026 全新创作</span>
+          </div>
+        </div>
+
+        <div class="yao_ne_slide yao_ne_slide--3">
+          <div class="yao_ne_slide_text">
+            <span class="yao_ne_slide_kicker">本周推荐</span>
+            <span class="yao_ne_slide_title">新碟上架</span>
+            <span class="yao_ne_slide_desc">12 张新专辑 · 一次听个够</span>
+          </div>
+        </div>
+
+        <div class="yao_ne_slide yao_ne_slide--4">
+          <div class="yao_ne_slide_text">
+            <span class="yao_ne_slide_kicker">每晚 22:00</span>
+            <span class="yao_ne_slide_title">云村电台</span>
+            <span class="yao_ne_slide_desc">深夜陪伴 · 听见每一种情绪</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="yao_ne_banner_arrow yao_ne_banner_arrow--left" id="yao_ne_bannerPrev" type="button" aria-label="上一张">‹</button>
+      <button class="yao_ne_banner_arrow yao_ne_banner_arrow--right" id="yao_ne_bannerNext" type="button" aria-label="下一张">›</button>
+
+      <!-- 右侧下载面板 -->
+      <div class="yao_ne_download">
+        <div class="yao_ne_promo">
+          <span class="yao_ne_promo_tag">新碟上架</span>
+          <span class="yao_ne_promo_screen"></span>
+          <span class="yao_ne_promo_disc"></span>
+          <span class="yao_ne_promo_device yao_ne_promo_device--1"></span>
+          <span class="yao_ne_promo_device yao_ne_promo_device--2"></span>
+          <span class="yao_ne_promo_device yao_ne_promo_device--3"></span>
+        </div>
+        <div class="yao_ne_download_btn">
+          <span class="yao_ne_download_icon">↓</span>
+          下载客户端
+        </div>
+        <p class="yao_ne_download_tip">电脑/平板/手机/电视/汽车/音箱/手表多终端</p>
+      </div>
+
+      <div class="yao_ne_dots" id="yao_ne_dots"></div>
+    </div>
+  </section>
+
+  <!-- ================= 主体 ================= -->
+  <div class="yao_ne_wrap yao_ne_container">
+    <main class="yao_ne_main">
+      <!-- 热门推荐 -->
+      <section class="yao_ne_section">
+        <div class="yao_ne_section_head">
+          <span class="yao_ne_section_icon">♪</span>
+          <h2 class="yao_ne_section_title">热门推荐</h2>
+          <div class="yao_ne_tabs" id="yao_ne_hotTabs">
+            <a class="yao_ne_tab yao_ne_tab--active" href="javascript:void(0)" data-yao-cat="华语">华语</a>
+            <span class="yao_ne_tab_line"></span>
+            <a class="yao_ne_tab" href="javascript:void(0)" data-yao-cat="流行">流行</a>
+            <span class="yao_ne_tab_line"></span>
+            <a class="yao_ne_tab" href="javascript:void(0)" data-yao-cat="摇滚">摇滚</a>
+            <span class="yao_ne_tab_line"></span>
+            <a class="yao_ne_tab" href="javascript:void(0)" data-yao-cat="民谣">民谣</a>
+            <span class="yao_ne_tab_line"></span>
+            <a class="yao_ne_tab" href="javascript:void(0)" data-yao-cat="电子">电子</a>
+          </div>
+          <a class="yao_ne_more" href="playlist.html">更多 <span>›</span></a>
+        </div>
+
+        <div class="yao_ne_cards" id="yao_ne_hotCards"></div>
+      </section>
+
+      <!-- 个性化推荐 -->
+      <section class="yao_ne_section">
+        <div class="yao_ne_section_head">
+          <span class="yao_ne_section_icon">♪</span>
+          <h2 class="yao_ne_section_title">个性化推荐</h2>
+          <a class="yao_ne_more" href="playlist.html">更多 <span>›</span></a>
+        </div>
+
+        <div class="yao_ne_cards">
+          <a class="yao_ne_card yao_ne_card--calendar" href="javascript:void(0)">
+            <div class="yao_ne_calendar">
+              <div class="yao_ne_calendar_head">星期四</div>
+              <div class="yao_ne_calendar_body"><span>3</span></div>
+            </div>
+            <p class="yao_ne_card_title">每日歌曲推荐</p>
+            <p class="yao_ne_card_sub">根据你的口味生成，每天6:00更新</p>
+          </a>
+
+          <a class="yao_ne_card" href="javascript:void(0)">
+            <div class="yao_ne_cover yao_ne_cover--radar">
+              <span class="yao_ne_cover_big">私人</span>
+              <span class="yao_ne_play_count">♪ 255.7万</span>
+              <span class="yao_ne_play_btn"></span>
+            </div>
+            <p class="yao_ne_card_title">私人雷达</p>
+            <p class="yao_ne_card_sub">猜你喜欢</p>
+          </a>
+
+          <a class="yao_ne_card" href="javascript:void(0)">
+            <div class="yao_ne_cover yao_ne_cover--msg">
+              <span class="yao_ne_play_count">♪ 41083</span>
+              <span class="yao_ne_play_btn"></span>
+            </div>
+            <p class="yao_ne_card_title">等你的消息好难 我先睡了。</p>
+            <p class="yao_ne_card_sub">最近常听</p>
+          </a>
+
+          <a class="yao_ne_card" href="javascript:void(0)">
+            <div class="yao_ne_cover yao_ne_cover--pain">
+              <span class="yao_ne_play_count">♪ 21.3万</span>
+              <span class="yao_ne_play_btn"></span>
+            </div>
+            <p class="yao_ne_card_title">爱止痛-痛苦说唱</p>
+            <p class="yao_ne_card_sub">根据常听推荐</p>
+          </a>
         </div>
       </section>
 
-      <section class="yuan_nav_section">
-        <h2 class="yuan_section_title">页面导航</h2>
-        <p class="yuan_section_tip">以下是已完成页面入口，点击卡片即可访问。</p>
-
-        <div class="yuan_card_list">
-          <a class="yuan_card" href="index.html">
-            <div class="yuan_card_index">PAGE 01</div>
-            <div class="yuan_card_title">项目首页</div>
-            <div class="yuan_card_desc">展示项目名称、作者信息与全部页面导航，含 canvas 粒子背景动画。</div>
-            <div class="yuan_card_arrow">进入页面 →</div>
-          </a>
-
-          <a class="yuan_card" href="database.html">
-            <div class="yuan_card_index">PAGE 02</div>
-            <div class="yuan_card_title">数据库连接测试</div>
-            <div class="yuan_card_desc">输入 MySQL 用户名与密码，验证数据库连接是否成功，并给出结果提示。</div>
-            <div class="yuan_card_arrow">进入页面 →</div>
-          </a>
+      <!-- 新碟上架 -->
+      <section class="yao_ne_section">
+        <div class="yao_ne_section_head">
+          <span class="yao_ne_section_icon">♪</span>
+          <h2 class="yao_ne_section_title">新碟上架</h2>
+          <a class="yao_ne_more" href="playlist.html">更多 <span>›</span></a>
         </div>
+
+        <div class="yao_ne_albums">
+          <button class="yao_ne_album_arrow yao_ne_album_arrow--left" id="yao_ne_albumPrev" type="button" aria-label="上一组">‹</button>
+          <div class="yao_ne_albums_viewport">
+            <div class="yao_ne_albums_track" id="yao_ne_albumTrack">
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--1"></span>
+                <span class="yao_ne_album_name">吴琳珂</span>
+                <span class="yao_ne_album_artist">吴琳珂 Moske</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--2"></span>
+                <span class="yao_ne_album_name">She's the Best</span>
+                <span class="yao_ne_album_artist">Troye Sivan</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--3"></span>
+                <span class="yao_ne_album_name">鲜花与牛粪</span>
+                <span class="yao_ne_album_artist">斯丹曼簇</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--4"></span>
+                <span class="yao_ne_album_name">假如春天来临</span>
+                <span class="yao_ne_album_artist">海龟先生</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--5"></span>
+                <span class="yao_ne_album_name">要去什么地方</span>
+                <span class="yao_ne_album_artist">田馥甄</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--6"></span>
+                <span class="yao_ne_album_name">反深代词</span>
+                <span class="yao_ne_album_artist">周深</span>
+              </a>
+              <a class="yao_ne_album" href="javascript:void(0)">
+                <span class="yao_ne_album_disc"></span>
+                <span class="yao_ne_album_art yao_ne_album_art--7"></span>
+                <span class="yao_ne_album_name">我的答案</span>
+                <span class="yao_ne_album_artist">毛不易</span>
+              </a>
+            </div>
+          </div>
+          <button class="yao_ne_album_arrow yao_ne_album_arrow--right" id="yao_ne_albumNext" type="button" aria-label="下一组">›</button>
+        </div>
+      </section>
+
+      <!-- 榜单 -->
+      <section class="yao_ne_section">
+        <div class="yao_ne_section_head">
+          <span class="yao_ne_section_icon">♪</span>
+          <h2 class="yao_ne_section_title">榜单</h2>
+          <a class="yao_ne_more" href="playlist.html">更多 <span>›</span></a>
+        </div>
+        <div class="yao_ne_charts" id="yao_ne_charts"></div>
       </section>
     </main>
 
-    <footer class="yuan_footer">药恩祈 · 24001010631 · 校园二手交易平台 © 2026</footer>
+    <!-- 右侧栏 -->
+    <aside class="yao_ne_side">
+      <div class="yao_ne_vip">
+        <div>
+          <div class="yao_ne_vip_title">黑胶VIP</div>
+          <div class="yao_ne_vip_sub">立享超21项专属特权</div>
+        </div>
+        <span class="yao_ne_vip_btn">优惠购买</span>
+      </div>
+
+      <div class="yao_ne_user">
+        <span class="yao_ne_user_avatar"></span>
+        <div class="yao_ne_user_info">
+          <div class="yao_ne_user_name">
+            总有-喵
+            <span class="yao_ne_user_vip">VIP·15</span>
+          </div>
+          <span class="yao_ne_user_level">Lv.7</span>
+          <a class="yao_ne_user_sign" href="javascript:void(0)">签到</a>
+        </div>
+      </div>
+
+      <div class="yao_ne_stats">
+        <div class="yao_ne_stat"><strong>0</strong><span>笔记</span></div>
+        <div class="yao_ne_stat"><strong>11</strong><span>关注</span></div>
+        <div class="yao_ne_stat"><strong>4</strong><span>粉丝</span></div>
+      </div>
+
+      <div class="yao_ne_singers">
+        <div class="yao_ne_side_head">
+          <h3>入驻歌手</h3>
+          <a href="javascript:void(0)">查看全部 <span>›</span></a>
+        </div>
+
+        <a class="yao_ne_singer" href="javascript:void(0)">
+          <span class="yao_ne_singer_photo yao_ne_singer_photo--1"></span>
+          <span class="yao_ne_singer_text">
+            <strong>张惠妹aMEI</strong>
+            <em>台湾歌手张惠妹</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_singer" href="javascript:void(0)">
+          <span class="yao_ne_singer_photo yao_ne_singer_photo--2"></span>
+          <span class="yao_ne_singer_text">
+            <strong>吴莫愁Momo</strong>
+            <em>《中国好声音》选...</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_singer" href="javascript:void(0)">
+          <span class="yao_ne_singer_photo yao_ne_singer_photo--3"></span>
+          <span class="yao_ne_singer_text">
+            <strong>孙楠</strong>
+            <em>歌手孙楠 代表作《...</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_singer" href="javascript:void(0)">
+          <span class="yao_ne_singer_photo yao_ne_singer_photo--4"></span>
+          <span class="yao_ne_singer_text">
+            <strong>麦田老狼</strong>
+            <em>歌手，音乐人。代...</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_singer" href="javascript:void(0)">
+          <span class="yao_ne_singer_photo yao_ne_singer_photo--5"></span>
+          <span class="yao_ne_singer_text">
+            <strong>陈楚生</strong>
+            <em>唱作歌手</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_apply" href="javascript:void(0)">申请成为网易音乐人</a>
+      </div>
+
+      <div class="yao_ne_anchors">
+        <div class="yao_ne_side_head">
+          <h3>热门主播</h3>
+        </div>
+
+        <a class="yao_ne_anchor" href="javascript:void(0)">
+          <span class="yao_ne_anchor_photo yao_ne_anchor_photo--1"></span>
+          <span class="yao_ne_anchor_text">
+            <strong>陈立</strong>
+            <em>心理学家、美食家陈立教授</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_anchor" href="javascript:void(0)">
+          <span class="yao_ne_anchor_photo yao_ne_anchor_photo--2"></span>
+          <span class="yao_ne_anchor_text">
+            <strong>刘维-Julius</strong>
+            <em>歌手、播客节目《维维道来...</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_anchor" href="javascript:void(0)">
+          <span class="yao_ne_anchor_photo yao_ne_anchor_photo--3"></span>
+          <span class="yao_ne_anchor_text">
+            <strong>莫非定律乐团</strong>
+            <em>男女双人全创作独立乐团</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_anchor" href="javascript:void(0)">
+          <span class="yao_ne_anchor_photo yao_ne_anchor_photo--4"></span>
+          <span class="yao_ne_anchor_text">
+            <strong>碎嘴许美达</strong>
+            <em>脱口秀网络红人</em>
+          </span>
+        </a>
+
+        <a class="yao_ne_anchor" href="javascript:void(0)">
+          <span class="yao_ne_anchor_photo yao_ne_anchor_photo--5"></span>
+          <span class="yao_ne_anchor_text">
+            <strong>银临Rachel</strong>
+            <em>古风歌手 / 音乐制作人</em>
+          </span>
+        </a>
+      </div>
+    </aside>
   </div>
 
-  <script src="js/yuan_index.js"></script>
+  <!-- ================= 页脚 ================= -->
+  <footer class="yao_ne_footer">
+    <div class="yao_ne_wrap">
+      <div class="yao_ne_footer_icons">
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--1"></span>
+          <span>云村交易所</span>
+        </a>
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--2"></span>
+          <span>X StudioAI歌手</span>
+        </a>
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--3"></span>
+          <span>用户认证</span>
+        </a>
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--4"></span>
+          <span>天音AI写歌</span>
+        </a>
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--5"></span>
+          <span>云推歌</span>
+        </a>
+        <a class="yao_ne_footer_item" href="javascript:void(0)">
+          <span class="yao_ne_footer_icon yao_ne_footer_icon--6"></span>
+          <span>赞赏</span>
+        </a>
+      </div>
+      <nav class="yao_ne_footer_nav">
+        <a href="index.html">发现音乐</a>
+        <a href="playlist.html">歌单广场</a>
+        <a href="search.html">搜索</a>
+        <a href="ai.html">AI 音乐推荐官</a>
+        <a href="profile.html">个人中心</a>
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+        <a href="about.html">关于项目</a>
+        <a href="database.html">数据库测试</a>
+        <a href="pages.html">页面导航</a>
+        <a href="admin/index.html">后台管理</a>
+      </nav>
+      <p class="yao_ne_footer_copy">药恩祈 · 24001010631 · 网易云音乐页面的制作与模仿（课程作业，非商业用途）</p>
+    </div>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="yao_ne_top" id="yao_ne_topBtn" type="button">
+    <span>↑</span>
+    TOP
+  </button>
+
+  <!-- 右下角悬浮设备图标（色块模拟） -->
+  <span class="yao_ne_float_icon"></span>
+
+  <script src="js/yao_common.js"></script>
+  <script src="js/yao_netease.js"></script>
 </body>
 </html>

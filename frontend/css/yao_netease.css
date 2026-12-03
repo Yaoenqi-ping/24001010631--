@@ -1,0 +1,1513 @@
+/* 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash */
+/* 网易云音乐「发现音乐」页 1:1 模仿样式（纯原生 CSS，无外部资源，图片均以色块代替） */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.yao_ne_body {
+  min-width: 1040px;
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  color: #333;
+  background: #f5f5f5;
+}
+
+body.yao_ne_body a {
+  text-decoration: none;
+}
+
+a {
+  color: inherit;
+}
+
+.yao_ne_body ul,
+.yao_ne_body li {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.yao_ne_wrap {
+  width: 982px;
+  margin: 0 auto;
+}
+
+/* ================= 顶部黑色导航 ================= */
+.yao_ne_topbar {
+  height: 70px;
+  background: #242424;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.yao_ne_topbar_inner {
+  height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.yao_ne_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.yao_ne_logo_icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d33a31;
+  color: #fff;
+  font-size: 19px;
+  line-height: 34px;
+  text-align: center;
+}
+
+.yao_ne_logo_text {
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.yao_ne_nav {
+  display: flex;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+.yao_ne_nav_item {
+  position: relative;
+  height: 70px;
+  line-height: 70px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #ccc;
+  white-space: nowrap;
+}
+
+.yao_ne_nav_item:hover {
+  color: #fff;
+  background: #000;
+}
+
+.yao_ne_nav_item--active {
+  color: #fff;
+  background: #000;
+}
+
+.yao_ne_nav_item--dot::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  right: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d33a31;
+}
+
+.yao_ne_topbar_right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.yao_ne_search {
+  width: 168px;
+  height: 32px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 16px;
+  background: #464646;
+  color: #9b9b9b;
+  font-size: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.yao_ne_search_icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border: 2px solid #8a8a8a;
+  border-radius: 50%;
+}
+
+.yao_ne_search_icon::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 6px;
+  height: 2px;
+  background: #8a8a8a;
+  transform: rotate(45deg);
+}
+
+.yao_ne_search_placeholder {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_creator {
+  height: 22px;
+  line-height: 20px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #ccc;
+  border: 1px solid #5a5a5a;
+  border-radius: 11px;
+  white-space: nowrap;
+}
+
+.yao_ne_creator:hover {
+  color: #fff;
+  border-color: #8a8a8a;
+}
+
+.yao_ne_avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 36%, #cbb9a6 0 30%, transparent 31%),
+    linear-gradient(160deg, #7d6b5b, #3d342c);
+  flex-shrink: 0;
+}
+
+/* ================= 红色二级导航 ================= */
+.yao_ne_subnav {
+  height: 35px;
+  background: #c20c0c;
+  border-bottom: 1px solid #a40011;
+}
+
+.yao_ne_subnav_inner {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yao_ne_subnav_item {
+  position: relative;
+  margin: 0 17px;
+  padding: 3px 12px;
+  font-size: 12px;
+  color: #fff;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.yao_ne_subnav_item:hover {
+  background: #9b0909;
+}
+
+.yao_ne_subnav_item--active {
+  background: #9b0909;
+}
+
+.yao_ne_subnav_item--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #9b0909;
+}
+
+/* ================= 轮播横幅 ================= */
+.yao_ne_banner {
+  position: relative;
+  height: 285px;
+  overflow: hidden;
+  background: #2b2528;
+}
+
+.yao_ne_banner_inner {
+  position: relative;
+  height: 285px;
+}
+
+.yao_ne_slides {
+  position: absolute;
+  inset: 0;
+}
+
+.yao_ne_slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+
+.yao_ne_slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.yao_ne_slide--1 {
+  background:
+    radial-gradient(circle at 68% 38%, rgba(255, 255, 255, 0.18) 0 18%, transparent 19%),
+    linear-gradient(110deg, #6d5965 0%, #4a3944 38%, #2a2328 72%, #171416 100%);
+}
+
+.yao_ne_slide--2 {
+  background: linear-gradient(110deg, #e3d0b8 0%, #d5bfa3 46%, #a8927a 78%, #7d6a57 100%);
+}
+
+.yao_ne_slide--3 {
+  background:
+    radial-gradient(circle at 22% 62%, rgba(255, 255, 255, 0.14) 0 14%, transparent 15%),
+    linear-gradient(110deg, #6a1010 0%, #a91717 48%, #4b0808 100%);
+}
+
+.yao_ne_slide--4 {
+  background:
+    radial-gradient(circle at 76% 30%, rgba(255, 255, 255, 0.12) 0 12%, transparent 13%),
+    linear-gradient(110deg, #123a3c 0%, #1d5b56 55%, #0b1f21 100%);
+}
+
+.yao_ne_slide_text {
+  position: absolute;
+  left: 58px;
+  top: 62px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.yao_ne_slide--2 .yao_ne_slide_text {
+  color: #2e3a4f;
+}
+
+.yao_ne_slide_kicker {
+  font-size: 12px;
+  letter-spacing: 4px;
+  opacity: 0.85;
+}
+
+.yao_ne_slide_title {
+  margin-top: 10px;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  line-height: 1.15;
+  font-family: "Times New Roman", Georgia, "Microsoft YaHei", serif;
+}
+
+.yao_ne_slide_no {
+  margin-top: -4px;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.yao_ne_slide_no sup {
+  font-size: 24px;
+}
+
+.yao_ne_slide_desc {
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.yao_ne_banner_arrow {
+  position: absolute;
+  top: 50%;
+  margin-top: -30px;
+  width: 40px;
+  height: 60px;
+  font-size: 46px;
+  line-height: 56px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  z-index: 6;
+  transition: color 0.2s;
+}
+
+.yao_ne_banner_arrow:hover {
+  color: #fff;
+}
+
+.yao_ne_banner_arrow--left {
+  left: 0;
+}
+
+.yao_ne_banner_arrow--right {
+  right: 262px;
+}
+
+/* 右侧下载面板 */
+.yao_ne_download {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 254px;
+  height: 285px;
+  padding: 14px 14px 10px;
+  background: #161616;
+  color: #fff;
+  z-index: 4;
+}
+
+.yao_ne_promo {
+  position: relative;
+  height: 150px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7d0d0d, #b51b17 55%, #590808);
+}
+
+.yao_ne_promo_tag {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.yao_ne_promo_screen {
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  margin-left: -78px;
+  width: 156px;
+  height: 80px;
+  border-radius: 2px;
+  background: linear-gradient(160deg, #5e0b0b, #2c0505);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.yao_ne_promo_disc {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  margin-left: -24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 40% 35%, #e04a3d, #6b0b0b 70%);
+}
+
+.yao_ne_promo_device {
+  position: absolute;
+  bottom: 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3d0808, #1c0303);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.yao_ne_promo_device--1 {
+  left: 12px;
+  width: 30px;
+  height: 34px;
+}
+
+.yao_ne_promo_device--2 {
+  left: 50%;
+  margin-left: -34px;
+  width: 68px;
+  height: 42px;
+}
+
+.yao_ne_promo_device--3 {
+  right: 12px;
+  width: 30px;
+  height: 30px;
+}
+
+.yao_ne_download_btn {
+  margin-top: 14px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 5px;
+  background: #2f2f2f;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.yao_ne_download_btn:hover {
+  background: #3a3a3a;
+}
+
+.yao_ne_download_icon {
+  width: 18px;
+  height: 18px;
+  line-height: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: #ddd;
+  border: 1px solid #bbb;
+  border-radius: 50%;
+}
+
+.yao_ne_download_tip {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #b9b9b9;
+  white-space: nowrap;
+}
+
+.yao_ne_dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  margin-left: -110px;
+  display: flex;
+  gap: 12px;
+  z-index: 5;
+}
+
+.yao_ne_dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.yao_ne_dot--active {
+  background: #c20c0c;
+}
+
+/* ================= 主体容器 ================= */
+.yao_ne_container {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border-left: 1px solid #d3d3d3;
+  border-right: 1px solid #d3d3d3;
+}
+
+.yao_ne_main {
+  width: 730px;
+  padding: 24px 20px 40px;
+}
+
+.yao_ne_side {
+  width: 252px;
+  padding: 24px 20px 40px;
+}
+
+/* ================= 栏目标题 ================= */
+.yao_ne_section {
+  margin-bottom: 38px;
+}
+
+.yao_ne_section_head {
+  display: flex;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #c10d0c;
+  margin-bottom: 20px;
+}
+
+.yao_ne_section_icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c10d0c;
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.yao_ne_section_title {
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.yao_ne_tabs {
+  margin-left: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.yao_ne_tab {
+  padding: 0 9px;
+  font-size: 12px;
+  color: #666;
+}
+
+.yao_ne_tab:hover {
+  color: #c10d0c;
+}
+
+.yao_ne_tab--active {
+  color: #c10d0c;
+}
+
+.yao_ne_tab_line {
+  width: 1px;
+  height: 10px;
+  background: #ccc;
+}
+
+.yao_ne_more {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #666;
+}
+
+.yao_ne_more span {
+  color: #c10d0c;
+  font-size: 14px;
+}
+
+.yao_ne_more:hover {
+  color: #c10d0c;
+}
+
+/* ================= 歌单卡片 ================= */
+.yao_ne_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  column-gap: 42px;
+  row-gap: 30px;
+}
+
+.yao_ne_card {
+  display: block;
+  width: 140px;
+}
+
+.yao_ne_cover {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.yuan_placeholder {
+  display: none;
+}
+
+.yao_ne_cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.yao_ne_cover_big {
+  position: absolute;
+  left: 12px;
+  top: 46px;
+  z-index: 2;
+  font-size: 30px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 2px;
+}
+
+.yao_ne_cover--radar {
+  background:
+    radial-gradient(circle at 62% 40%, rgba(255, 255, 255, 0.35) 0 12%, transparent 13%),
+    linear-gradient(150deg, #d9483c, #a11d18 60%, #6d0f0c);
+}
+
+.yao_ne_cover--msg {
+  background: linear-gradient(150deg, #f0d7d0, #c99a92 55%, #8f6b66);
+}
+
+.yao_ne_cover--pain {
+  background: linear-gradient(150deg, #cfd6d2, #a8b4ae 55%, #7d8a84);
+}
+
+/* 热门推荐 8 种封面色块 */
+.yao_ne_cover--h1 {
+  background:
+    radial-gradient(circle at 62% 32%, rgba(255, 255, 255, 0.34) 0 14%, transparent 15%),
+    linear-gradient(150deg, #d5b48c, #9b6f45 60%, #5d3f26);
+}
+
+.yao_ne_cover--h2 {
+  background:
+    linear-gradient(0deg, rgba(120, 40, 20, 0.35), rgba(120, 40, 20, 0.35)),
+    linear-gradient(150deg, #f0c9a0, #c9784d 60%, #8a3f22);
+}
+
+.yao_ne_cover--h3 {
+  background: linear-gradient(150deg, #f4f1ea, #d9d2c3 55%, #b7ad9a);
+}
+
+.yao_ne_cover--h4 {
+  background:
+    radial-gradient(circle at 50% 26%, #f3d9c0 0 22%, transparent 23%),
+    linear-gradient(150deg, #cbd9e6, #8fa9c0 60%, #5d7488);
+}
+
+.yao_ne_cover--h5 {
+  background:
+    radial-gradient(circle at 46% 34%, rgba(140, 190, 235, 0.7) 0 16%, transparent 17%),
+    linear-gradient(150deg, #2b3f63, #16233a 60%, #0b1220);
+}
+
+.yao_ne_cover--h6 {
+  background: linear-gradient(150deg, #6b5a52, #3b2f2a 60%, #1d1714);
+}
+
+.yao_ne_cover--h7 {
+  background:
+    radial-gradient(circle at 60% 30%, rgba(255, 230, 140, 0.45) 0 14%, transparent 15%),
+    linear-gradient(150deg, #3b6ea8, #1e3f68 60%, #102338);
+}
+
+.yao_ne_cover--h8 {
+  background:
+    radial-gradient(circle at 50% 40%, #ffe8ef 0 26%, transparent 27%),
+    linear-gradient(150deg, #bfe3ef, #86bfd4 60%, #5d95aa);
+}
+
+.yao_ne_card_tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 14px;
+  color: #d33a31;
+  border: 1px solid #d33a31;
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+
+.yao_ne_play_count {
+  position: absolute;
+  left: 8px;
+  bottom: 7px;
+  z-index: 2;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.yao_ne_play_btn {
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.yao_ne_play_btn::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  border-left: 5px solid #fff;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.yao_ne_card_title {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  height: 40px;
+  overflow: hidden;
+  color: #333;
+}
+
+.yao_ne_card:hover .yao_ne_card_title {
+  text-decoration: underline;
+}
+
+.yao_ne_card_sub {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 每日推荐日历卡片 */
+.yao_ne_calendar {
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  border: 1px solid #e1e1e1;
+  background: #fff;
+}
+
+.yao_ne_calendar_head {
+  height: 33px;
+  line-height: 33px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  background: #d33a31;
+}
+
+.yao_ne_calendar_body {
+  position: relative;
+  height: 105px;
+  background: #fff;
+}
+
+.yao_ne_calendar_body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 0 42%, #ededed 43% 44%, transparent 45% 100%),
+    linear-gradient(65deg, transparent 0 62%, #ededed 63% 64%, transparent 65% 100%);
+}
+
+.yao_ne_calendar_body span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  text-align: center;
+  font-size: 62px;
+  font-weight: 400;
+  line-height: 105px;
+  color: #333;
+}
+
+/* ================= 新碟上架 ================= */
+.yao_ne_albums {
+  position: relative;
+  padding: 0 26px;
+}
+
+.yao_ne_albums_viewport {
+  overflow: hidden;
+}
+
+.yao_ne_albums_track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.yao_ne_album {
+  position: relative;
+  width: 127px;
+  flex-shrink: 0;
+  padding: 0 7px;
+}
+
+.yao_ne_album_disc {
+  position: absolute;
+  left: 26px;
+  top: 8px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #555 0 8%, #1c1c1c 9% 16%, #2f2f2f 17% 55%, #111 56% 100%);
+}
+
+.yao_ne_album_art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin-left: 3px;
+}
+
+.yao_ne_album_art--1 {
+  background: linear-gradient(150deg, #cfd8e3, #8aa0b8 60%, #5c7188);
+}
+
+.yao_ne_album_art--2 {
+  background: linear-gradient(150deg, #e7c7a8, #c98d5f 55%, #7c4a2a);
+}
+
+.yao_ne_album_art--3 {
+  background: linear-gradient(150deg, #2c3a2f, #4d6b4f 55%, #17231a);
+}
+
+.yao_ne_album_art--4 {
+  background: linear-gradient(150deg, #6f7f3a, #41521f 55%, #263012);
+}
+
+.yao_ne_album_art--5 {
+  background: linear-gradient(150deg, #f2e8d8, #d8c2a6 55%, #b39778);
+}
+
+.yao_ne_album_art--6 {
+  background: linear-gradient(150deg, #3a4e6b, #1f2c42 60%, #101827);
+}
+
+.yao_ne_album_art--7 {
+  background: linear-gradient(150deg, #c65f5f, #8b2e2e 60%, #4f1414);
+}
+
+.yao_ne_album_name {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_album_artist {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_album_arrow {
+  position: absolute;
+  top: 36px;
+  z-index: 3;
+  width: 22px;
+  height: 40px;
+  font-size: 20px;
+  line-height: 40px;
+  color: #666;
+  background: rgba(230, 230, 230, 0.9);
+  border-radius: 2px;
+}
+
+.yao_ne_album_arrow:hover {
+  background: #dcdcdc;
+}
+
+.yao_ne_album_arrow--left {
+  left: 0;
+}
+
+.yao_ne_album_arrow--right {
+  right: 0;
+}
+
+/* ================= 榜单 ================= */
+.yao_ne_charts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.yao_ne_chart {
+  background: #f5f5f5;
+  border: 1px solid #e6e6e6;
+}
+
+.yao_ne_chart_head {
+  position: relative;
+  padding: 18px 16px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.yao_ne_chart_cover {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.yao_ne_chart_cover--1 {
+  background: linear-gradient(150deg, #b48ae0, #7b4fc9 60%, #4d2c8a);
+}
+
+.yao_ne_chart_cover--2 {
+  background: linear-gradient(150deg, #8fdcae, #3fa86f 60%, #207146);
+}
+
+.yao_ne_chart_cover--3 {
+  background: linear-gradient(150deg, #8fd3f4, #3f9fd0 60%, #1d6d9c);
+}
+
+.yao_ne_chart_btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.yao_ne_chart_btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #c9c9c9;
+  border-radius: 50%;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+  color: #666;
+  background: #fff;
+}
+
+.yao_ne_chart_row {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.yao_ne_chart_row:nth-child(odd) {
+  background: #f7f7f7;
+}
+
+.yao_ne_chart_row:nth-child(even) {
+  background: #f0f0f0;
+}
+
+.yao_ne_chart_rank {
+  width: 22px;
+  flex-shrink: 0;
+  color: #999;
+}
+
+.yao_ne_chart_rank--top {
+  color: #c10d0c;
+}
+
+.yao_ne_chart_song {
+  flex: 1;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_chart:hover .yao_ne_chart_song {
+  text-decoration: none;
+}
+
+.yao_ne_chart_all {
+  display: block;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  border-top: 1px solid #e1e1e1;
+  background: #fafafa;
+}
+
+.yao_ne_chart_all:hover {
+  color: #c10d0c;
+}
+
+/* ================= 右侧栏 ================= */
+.yao_ne_vip {
+  height: 78px;
+  padding: 14px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 6px;
+  background: linear-gradient(120deg, #4a3a31, #2c231e);
+  color: #fff;
+}
+
+.yao_ne_vip_title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.yao_ne_vip_sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #c9b7a5;
+}
+
+.yao_ne_vip_btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #7a4520;
+  background: #f2d6c3;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.yao_ne_user {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.yao_ne_user_avatar {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 50% 42%, #f4e7d8 0 26%, transparent 27%),
+    radial-gradient(circle at 38% 30%, #e9c9a0 0 8%, transparent 9%),
+    linear-gradient(160deg, #d9c9b5, #b49d84);
+}
+
+.yao_ne_user_info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.yao_ne_user_name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.yao_ne_user_vip {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #fff;
+  background: #e3453f;
+  border-radius: 2px;
+  vertical-align: 2px;
+}
+
+.yao_ne_user_level {
+  margin-top: 8px;
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 15px;
+  color: #888;
+  border: 1px solid #bbb;
+  border-radius: 999px;
+}
+
+.yao_ne_user_sign {
+  margin-top: 12px;
+  width: 100px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  font-size: 13px;
+  color: #fff;
+  background: #2a7de1;
+  border-radius: 4px;
+}
+
+.yao_ne_user_sign:hover {
+  background: #3a8ceb;
+}
+
+.yao_ne_stats {
+  margin-top: 18px;
+  display: flex;
+  gap: 26px;
+}
+
+.yao_ne_stat strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+}
+
+.yao_ne_stat span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: #666;
+}
+
+.yao_ne_side_head {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.yao_ne_side_head h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.yao_ne_side_head a {
+  margin-left: auto;
+  font-size: 12px;
+  color: #666;
+}
+
+.yao_ne_side_head a span {
+  color: #c10d0c;
+}
+
+.yao_ne_side_head a:hover {
+  color: #c10d0c;
+}
+
+.yao_ne_singers {
+  margin-top: 26px;
+}
+
+.yao_ne_singer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+  margin-bottom: 10px;
+  background: #fafafa;
+  border: 1px solid #e9e9e9;
+}
+
+.yao_ne_singer:hover {
+  background: #f2f2f2;
+}
+
+.yao_ne_singer_photo {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.yao_ne_singer_photo--1 {
+  background:
+    radial-gradient(circle at 50% 34%, #d8c3a8 0 26%, transparent 27%),
+    linear-gradient(160deg, #2f5a4c, #173028);
+}
+
+.yao_ne_singer_photo--2 {
+  background:
+    radial-gradient(circle at 50% 34%, #efd9c6 0 26%, transparent 27%),
+    linear-gradient(160deg, #f3f1ee, #d8d2cc);
+}
+
+.yao_ne_singer_photo--3 {
+  background:
+    radial-gradient(circle at 50% 34%, #e2c9ad 0 26%, transparent 27%),
+    linear-gradient(160deg, #4a4038, #211c18);
+}
+
+.yao_ne_singer_photo--4 {
+  background:
+    radial-gradient(circle at 50% 34%, #d5b997 0 26%, transparent 27%),
+    linear-gradient(160deg, #565a52, #262a24);
+}
+
+.yao_ne_singer_photo--5 {
+  background:
+    radial-gradient(circle at 50% 34%, #e6d2ba 0 26%, transparent 27%),
+    linear-gradient(160deg, #6b5b4e, #2d2621);
+}
+
+.yao_ne_singer_text {
+  min-width: 0;
+  flex: 1;
+}
+
+.yao_ne_singer_text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_singer_text em {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_apply {
+  display: block;
+  margin-top: 14px;
+  height: 31px;
+  line-height: 31px;
+  text-align: center;
+  font-size: 12px;
+  color: #333;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+
+.yao_ne_apply:hover {
+  background: #f0f0f0;
+}
+
+.yao_ne_anchors {
+  margin-top: 30px;
+}
+
+.yao_ne_anchor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.yao_ne_anchor_photo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.yao_ne_anchor_photo--1 {
+  background: linear-gradient(160deg, #8a7b6a, #413a33);
+}
+
+.yao_ne_anchor_photo--2 {
+  background: linear-gradient(160deg, #4a5a70, #1e2833);
+}
+
+.yao_ne_anchor_photo--3 {
+  background: linear-gradient(160deg, #a4554a, #4d231e);
+}
+
+.yao_ne_anchor_photo--4 {
+  background: linear-gradient(160deg, #b08a63, #54402c);
+}
+
+.yao_ne_anchor_photo--5 {
+  background: linear-gradient(160deg, #7f9a8e, #33453d);
+}
+
+.yao_ne_anchor_text {
+  min-width: 0;
+}
+
+.yao_ne_anchor_text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yao_ne_anchor_text em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ================= 页脚 ================= */
+.yao_ne_footer {
+  background: #f5f5f5;
+  border-top: 1px solid #d3d3d3;
+  padding: 28px 0 22px;
+}
+
+.yao_ne_footer_icons {
+  display: flex;
+  justify-content: center;
+  gap: 66px;
+}
+
+.yao_ne_footer_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.yao_ne_footer_item:hover {
+  color: #c10d0c;
+}
+
+.yao_ne_footer_icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e2a5a5;
+  border-radius: 50%;
+  color: #d33a31;
+  font-size: 18px;
+  line-height: 42px;
+  text-align: center;
+}
+
+.yao_ne_footer_icon--1::before { content: "♪"; }
+.yao_ne_footer_icon--2::before { content: "✎"; }
+.yao_ne_footer_icon--3::before { content: "✓"; }
+.yao_ne_footer_icon--4::before { content: "♫"; }
+.yao_ne_footer_icon--5::before { content: "↗"; }
+.yao_ne_footer_icon--6::before { content: "♡"; }
+
+.yao_ne_footer_copy {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ================= 返回顶部 / 悬浮图标 ================= */
+.yao_ne_top {
+  position: fixed;
+  right: calc(50% - 552px);
+  bottom: 130px;
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #666;
+  background: #f5f5f5;
+  border: 1px solid #d3d3d3;
+}
+
+.yao_ne_top span {
+  font-size: 14px;
+}
+
+.yao_ne_top:hover {
+  background: #ebebeb;
+}
+
+.yao_ne_top.is-show {
+  display: flex;
+}
+
+.yao_ne_float_icon {
+  position: fixed;
+  right: calc(50% - 528px);
+  top: 58%;
+  width: 46px;
+  height: 46px;
+  z-index: 80;
+  border-radius: 6px;
+  background: linear-gradient(150deg, #cfe6d8, #8fbfa8);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.yao_ne_float_icon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 9px;
+  margin-left: -13px;
+  width: 26px;
+  height: 18px;
+  border: 2px solid #2f4f42;
+  border-radius: 2px;
+  background: #17332a;
+}
+
+.yao_ne_float_icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  margin-left: -9px;
+  width: 18px;
+  height: 2px;
+  background: #2f4f42;
+}
+
+/* ===== 顶部搜索输入框（与接口搜索联动） ===== */
+.yao_ne_search_input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #e8e8e8;
+  font-size: 12px;
+  outline: none;
+}
+
+.yao_ne_search_input::placeholder {
+  color: #9b9b9b;
+}
+
+.yao_ne_avatar {
+  display: inline-block;
+}
+
+/* ===== 页脚站点导航（首页入口聚合） ===== */
+.yao_ne_footer_nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.yao_ne_footer_nav a {
+  color: #a9a9a9;
+}
+
+.yao_ne_footer_nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
