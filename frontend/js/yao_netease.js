@@ -90,7 +90,7 @@
     yao_list.forEach(function (yao_item) {
       var yao_cover = yao_item.cover || 'linear-gradient(135deg,#d9b3b3,#8c3a3a)';
       yao_html += '<a class="yao_ne_card" href="detail.html?id=' + yao_item.id + '">' +
-        '<div class="yao_ne_cover" style="background:' + window.yao_escape(yao_cover) + '">' +
+        '<div class="yao_ne_cover" style="' + window.yao_coverStyle(yao_item.id, yao_cover) + '">' +
           '<span class="yao_ne_play_count">♪ ' + window.yao_formatCount(yao_item.playCount) + '</span>' +
           '<span class="yao_ne_play_btn"></span>' +
         '</div>' +

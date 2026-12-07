@@ -101,6 +101,20 @@
     return (String(yao_name || '云').trim().charAt(0) || '云').toUpperCase();
   };
 
+  /* ==================== 本地封面图（从参考截图提取） ==================== */
+  window.yao_coverImage = function (yao_id) {
+    var yao_n = ((Number(yao_id) || 1) - 1) % 12;
+    if (yao_n < 0) yao_n += 12;
+    return 'images/covers/yao_cover_' + (yao_n + 1) + '.webp';
+  };
+
+  // 生成带渐变兜底的封面背景样式
+  window.yao_coverStyle = function (yao_id, yao_gradient) {
+    var yao_fallback = yao_gradient || 'linear-gradient(135deg,#d9b3b3,#8c3a3a)';
+    return "background-image:url('" + window.yao_coverImage(yao_id) + "')," + yao_fallback + ';' +
+      'background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;';
+  };
+
   /* ==================== Toast ==================== */
   window.yao_toast = function (yao_msg, yao_type) {
     var yao_box = document.getElementById('yao_toast');

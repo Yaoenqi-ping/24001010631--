@@ -1511,3 +1511,52 @@ button {
   color: #fff;
   text-decoration: underline;
 }
+
+/* ===== 从参考截图提取的本地封面图（个性化推荐 / 新碟上架） ===== */
+.yao_ne_cover--radar {
+  background-image: url('../images/covers/yao_cover_1.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_cover--msg {
+  background-image: url('../images/covers/yao_cover_9.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_cover--pain {
+  background-image: url('../images/covers/yao_cover_10.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_album_art--1 {
+  background-image: url('../images/covers/yao_album_1.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_album_art--2 {
+  background-image: url('../images/covers/yao_album_2.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_album_art--3 {
+  background-image: url('../images/covers/yao_album_3.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_album_art--4 {
+  background-image: url('../images/covers/yao_album_4.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.yao_ne_album_art--5 {
+  background-image: url('../images/covers/yao_album_5.webp');
+  background-size: cover;
+  background-position: center;
+}

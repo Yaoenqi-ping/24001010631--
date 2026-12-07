@@ -18,7 +18,7 @@
     if (!yao_list.length) return '<div class="yao_empty">这里还是空的，去<a href="playlist.html">歌单广场</a>逛逛吧</div>';
     return '<div class="yao_grid">' + yao_list.map(function (yao_p) {
       return '<a class="yao_pcard" href="detail.html?id=' + yao_p.id + '">' +
-        '<div class="yao_pcard_cover" style="background:' + window.yao_escape(yao_p.cover) + '">' +
+        '<div class="yao_pcard_cover" style="' + window.yao_coverStyle(yao_p.id, yao_p.cover) + '">' +
           '<div class="yao_pcard_cover_in"><em>♪ ' + window.yao_formatCount(yao_p.playCount) + '</em></div>' +
         '</div>' +
         '<p class="yao_pcard_title">' + window.yao_escape(yao_p.title) + '</p>' +

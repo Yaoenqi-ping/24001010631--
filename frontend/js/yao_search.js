@@ -42,7 +42,7 @@
       yao_html += '<h3 style="font-size:15px;margin:6px 0 14px;color:#333">相关歌单（' + yao_data.playlists.length + '）</h3>' +
         '<div class="yao_grid">' + yao_data.playlists.map(function (yao_p) {
           return '<a class="yao_pcard" href="detail.html?id=' + yao_p.id + '">' +
-            '<div class="yao_pcard_cover" style="background:' + window.yao_escape(yao_p.cover) + '">' +
+            '<div class="yao_pcard_cover" style="' + window.yao_coverStyle(yao_p.id, yao_p.cover) + '">' +
               '<div class="yao_pcard_cover_in"><em>♪ ' + window.yao_formatCount(yao_p.playCount) + '</em></div>' +
             '</div>' +
             '<p class="yao_pcard_title">' + window.yao_escape(yao_p.title) + '</p>' +

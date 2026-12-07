@@ -39,7 +39,7 @@
     }
     yao_grid.innerHTML = yao_list.map(function (yao_item) {
       return '<a class="yao_pcard" href="detail.html?id=' + yao_item.id + '">' +
-        '<div class="yao_pcard_cover" style="background:' + window.yao_escape(yao_item.cover) + '">' +
+        '<div class="yao_pcard_cover" style="' + window.yao_coverStyle(yao_item.id, yao_item.cover) + '">' +
           '<div class="yao_pcard_cover_in"><em>♪ ' + window.yao_formatCount(yao_item.playCount) + '</em></div>' +
           '<span class="yao_pcard_tag">' + window.yao_escape(yao_item.categoryName) + '</span>' +
           '<span class="yao_pcard_play"><img src="images/yao_icon_play.svg" alt="播放"></span>' +

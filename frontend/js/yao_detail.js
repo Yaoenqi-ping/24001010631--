@@ -61,7 +61,7 @@
     yao_panel.innerHTML =
       '<div class="yao_crumb"><a href="index.html">首页</a> &gt; <a href="playlist.html">歌单广场</a> &gt; ' + window.yao_escape(yao_p.title) + '</div>' +
       '<div class="yao_detail_top">' +
-        '<div class="yao_detail_cover" style="background:' + window.yao_escape(yao_p.cover) + '"></div>' +
+        '<div class="yao_detail_cover" style="' + window.yao_coverStyle(yao_p.id, yao_p.cover) + '"></div>' +
         '<div class="yao_detail_info">' +
           '<span class="yao_detail_tag">' + window.yao_escape(yao_p.categoryName) + '</span>' +
           '<h1 class="yao_detail_title">' + window.yao_escape(yao_p.title) + '</h1>' +

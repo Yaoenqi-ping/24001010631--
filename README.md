@@ -10,7 +10,7 @@
 ## 项目简介
 
 以网易云音乐「发现音乐」页为原型，1:1 还原顶栏、二级导航、轮播、歌单卡片网格、榜单、右侧栏与页脚；
-所有缺失图片素材统一使用 CSS 渐变色块与本地 SVG 图标代替，不使用任何 CDN。
+封面图从参考截图中裁剪为本地 WebP 资源，其余缺失素材统一使用 CSS 渐变色块与本地 SVG 图标代替，不使用任何 CDN。
 后端提供歌单、歌曲、搜索、登录注册、评论、AI 推荐 / 乐评、后台管理等接口，数据全部来自 MySQL。
 
 ## 功能亮点
@@ -50,8 +50,9 @@
 │   ├── admin/                    # 后台管理（index / playlist / song / user）
 │   ├── css/                      # yao_common.css、yao_netease.css、yao_main.css、yao_admin.css
 │   ├── js/                       # 公共脚本、各页面脚本、本地 echarts.min.js
-│   ├── images/                   # 本地 SVG 图标（音乐 / 播放 / 心形 / 搜索）
+│   ├── images/                   # 本地 SVG 图标 + covers/（从参考截图提取的 17 张封面图）
 │   └── fonts/                    # 图标字体目录
+├── docs/reference/               # 网易云发现页参考截图（报告用）
 └── backend/                      # Express 后端（MVC）
     ├── app.js                    # 服务入口
     ├── .env                      # 数据库与 LLM 配置（不提交 Git）
@@ -126,5 +127,5 @@
 
 ## 说明
 
-- 项目为课程作业，页面仅用于学习与演示，不涉及商业用途；所有图片素材均以 CSS 色块 / 本地 SVG 代替。
+- 项目为课程作业，页面仅用于学习与演示，不涉及商业用途；封面图来自参考截图裁剪，其余素材以 CSS 色块 / 本地 SVG 代替。
 - 后台 ECharts 使用本地 `frontend/js/echarts.min.js`，前台页面不引入任何第三方库或 CDN。
