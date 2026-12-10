@@ -22,17 +22,20 @@
 5. **后台管理**：三实体（歌单 / 歌曲 / 用户）完整 CRUD、搜索、分页、启用禁用。
 6. **ECharts 仪表盘**：分类歌单分布、播放量 Top5、近 7 天新增趋势，数据来自 `/api/admin/stat/overview`。
 7. **LLM 创新**：AI 音乐推荐官（场景化推荐）与 AI 乐评生成，密钥仅存 `backend/.env`，无 Key 自动降级本地规则。
-8. **模拟播放器**：播放 / 暂停、上一首 / 下一首、进度拖拽、黑胶旋转，状态写入 localStorage。
+8. **站内消息中心**：评论 / 赞 / 关注 / 系统通知分类，未读角标、点击已读、全部已读、加载更多。
 9. **动效**：canvas 粒子背景、卡片悬停 transition、黑胶旋转与呼吸点 animation、AI 打字机效果。
 
 ## 目录结构
 
 ```
 24001010631-药恩祈/
-├── AGENTS.md                     # 项目开发规则
+├── agents.md                     # 项目开发规则
 ├── README.md                     # 项目说明（本文件）
 ├── project_declaration.txt       # 项目声明
-├── yaoenqi_prompt.md             # AI 开发指令记录（≥10 条）
+├── 24001010631-药恩祈-prompt.md    # AI 开发指令记录（≥10 条）
+├── 24001010631-药恩祈-interface.md # 接口文档
+├── 24001010631-药恩祈-database.md  # 数据库文档（可完整重建）
+├── 24001010631-药恩祈.sql          # MySQL 导出文件（含建库建表与数据）
 ├── run.bat                       # 一键启动后端
 ├── frontend/                     # 原生前端（无框架、无 CDN）
 │   ├── index.html                # 首页：发现音乐（接口驱动）
@@ -48,7 +51,7 @@
 │   ├── about.html                # 关于项目
 │   ├── database.html             # 数据库连接测试
 │   ├── admin/                    # 后台管理（index / playlist / song / user）
-│   ├── css/                      # yao_common.css、yao_netease.css、yao_main.css、yao_admin.css
+│   ├── css/                      # yaoenqi.css（统一入口）与各模块样式
 │   ├── js/                       # 公共脚本、各页面脚本、本地 echarts.min.js
 │   ├── images/                   # 本地 SVG 图标 + covers/（参考截图封面）+ banners/（首页轮播封面）
 │   └── fonts/                    # 图标字体目录
@@ -62,9 +65,7 @@
     ├── routes/yao_apiRoutes.js   # 全部路由
     ├── utils/                    # 统一响应 / token 工具
     ├── sql/yao_init.sql          # 建库建表 + 测试数据（可重建）
-    ├── scripts/yao_init_db.js    # 一键初始化数据库
-    ├── yao_interface.md          # 接口文档
-    └── yao_database.md           # 数据库文档
+    └── scripts/yao_init_db.js    # 一键初始化数据库
 ```
 
 ## 运行步骤
@@ -117,13 +118,13 @@
 - 前台：发现音乐、歌单广场、歌单详情、歌曲详情、搜索、登录、注册、个人中心、AI 推荐官、关于、数据库测试
 - 后台：仪表盘、歌单管理、歌曲管理、用户管理（未登录访问 `/api/admin/*` 返回 401，普通用户返回 403）
 - 核心接口：`/api/playlist/list`、`/api/playlist/detail`、`/api/song/detail`、`/api/search`、`/api/user/login`、`/api/user/register`、`/api/user/profile`、`/api/comment/add`、`/api/ai/recommend`、`/api/ai/review`、`/api/admin/*`
-- 详细请求参数与响应示例见 [backend/yao_interface.md](backend/yao_interface.md)
+- 详细请求参数与响应示例见 [24001010631-药恩祈-interface.md](24001010631-药恩祈-interface.md)
 
 ## 数据库
 
-5 张表：`yao_user`、`yao_category`、`yao_playlist`、`yao_song`、`yao_comment`。
-建表 SQL 与测试数据全部记录在 [backend/yao_database.md](backend/yao_database.md) 与 [backend/sql/yao_init.sql](backend/sql/yao_init.sql)，
-仅凭该脚本即可在新机器上完整重建数据库。
+6 张表：`yao_user`、`yao_category`、`yao_playlist`、`yao_song`、`yao_comment`、`yao_message`。
+建表 SQL 与测试数据全部记录在 [24001010631-药恩祈-database.md](24001010631-药恩祈-database.md) 与 [backend/sql/yao_init.sql](backend/sql/yao_init.sql)，
+也可直接导入 [24001010631-药恩祈.sql](24001010631-药恩祈.sql)。
 
 ## 说明
 

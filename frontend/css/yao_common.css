@@ -20,6 +20,11 @@ body.yao_page_body {
   text-decoration: none;
 }
 
+/* 顶栏 Logo 在浅色页面中保持白色，避免被链接颜色覆盖 */
+.yao_page_body a.yao_hdr_logo {
+  color: #fff;
+}
+
 .yao_page_body ul,
 .yao_page_body li {
   list-style: none;

@@ -1504,10 +1504,18 @@ button {
 }
 
 /* ===== 从参考截图提取的本地封面图（个性化推荐 / 新碟上架） ===== */
-.yao_ne_cover--radar {
-  background-image: url('../images/covers/yao_personal_1.webp');
-  background-size: cover;
-  background-position: center;
+.yao_ne_cover_big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .yao_ne_cover--msg {
@@ -1520,13 +1528,6 @@ button {
   background-image: url('../images/covers/yao_personal_3.webp');
   background-size: cover;
   background-position: center;
-}
-
-/* 这三张封面自带底部播放量遮罩，关闭页面叠加的渐变，避免重复变暗 */
-.yao_ne_cover--radar::after,
-.yao_ne_cover--msg::after,
-.yao_ne_cover--pain::after {
-  display: none;
 }
 
 .yao_ne_album_art--1 {
