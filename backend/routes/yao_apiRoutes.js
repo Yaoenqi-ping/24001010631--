@@ -8,6 +8,7 @@ const yao_playlistController = require('../controllers/yao_playlistController');
 const yao_songController = require('../controllers/yao_songController');
 const yao_searchController = require('../controllers/yao_searchController');
 const yao_commentController = require('../controllers/yao_commentController');
+const yao_messageController = require('../controllers/yao_messageController');
 const yao_aiController = require('../controllers/yao_aiController');
 const yao_adminController = require('../controllers/yao_adminController');
 const { yao_requireAuth, yao_requireAdmin } = require('../middleware/yao_auth');
@@ -49,6 +50,11 @@ yao_router.put('/user/profile', yao_requireAuth, yao_userController.yao_updatePr
 // ---------- 评论 ----------
 yao_router.get('/comment/list', yao_commentController.yao_commentList);
 yao_router.post('/comment/add', yao_requireAuth, yao_commentController.yao_addComment);
+
+// ---------- 站内消息 ----------
+yao_router.get('/message/list', yao_requireAuth, yao_messageController.yao_messageList);
+yao_router.put('/message/read-all', yao_requireAuth, yao_messageController.yao_markAllRead);
+yao_router.put('/message/read/:id', yao_requireAuth, yao_messageController.yao_markRead);
 
 // ---------- AI（LLM 转发，无 Key 自动降级） ----------
 yao_router.post('/ai/recommend', yao_aiController.yao_recommend);

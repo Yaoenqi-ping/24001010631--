@@ -50,7 +50,7 @@
 │   ├── admin/                    # 后台管理（index / playlist / song / user）
 │   ├── css/                      # yao_common.css、yao_netease.css、yao_main.css、yao_admin.css
 │   ├── js/                       # 公共脚本、各页面脚本、本地 echarts.min.js
-│   ├── images/                   # 本地 SVG 图标 + covers/（从参考截图提取的 17 张封面图）
+│   ├── images/                   # 本地 SVG 图标 + covers/（参考截图封面）+ banners/（首页轮播封面）
 │   └── fonts/                    # 图标字体目录
 ├── docs/reference/               # 网易云发现页参考截图（报告用）
 └── backend/                      # Express 后端（MVC）

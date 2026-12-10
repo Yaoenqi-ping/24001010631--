@@ -297,3 +297,59 @@
 - 修改时间：2026-12-03 15:30
 
 ---
+
+### 数据变更说明（2026-12-07 13:51）
+
+- 作者账号 yao_enqi 的昵称由「药恩祈」改为「总有-喵计」，接口结构与字段不变；上文响应示例中出现的 nickname 值以实际数据库为准。
+
+---
+
+### 30. GET /api/message/list（需登录）
+
+- 说明：查询当前登录用户的站内消息，支持按类型筛选与分页
+- 请求参数（query）：
+  - type：all / comment / like / follow / system，默认 all
+  - page：页码，默认 1
+  - size：每页条数，默认 10，最大 50
+- 示例：`GET /api/message/list?type=comment&page=1&size=10`
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取消息成功",
+  "data": {
+    "list": [
+      {
+        "id": 1,
+        "type": "comment",
+        "title": "云音乐管理员 评论了你的歌单",
+        "content": "这个歌单太适合睡前听了，已经加入我的收藏。",
+        "link": "detail.html?id=3",
+        "isRead": 0,
+        "createdAt": "2026-12-10 09:20"
+      }
+    ],
+    "total": 8,
+    "unread": 3,
+    "unreadMap": { "comment": 1, "like": 1, "follow": 0, "system": 1 },
+    "page": 1,
+    "size": 10
+  }
+}
+```
+
+### 31. PUT /api/message/read/:id（需登录）
+
+- 说明：将当前用户的一条消息标记为已读
+- 示例：`PUT /api/message/read/1`
+- 响应示例：`{ "code": 0, "msg": "已标记为已读", "data": { "id": 1 } }`
+- 失败示例：`{ "code": 1, "msg": "消息不存在或不属于当前用户", "data": null }`
+
+### 32. PUT /api/message/read-all（需登录）
+
+- 说明：将当前用户的全部未读消息标记为已读
+- 示例：`PUT /api/message/read-all`
+- 响应示例：`{ "code": 0, "msg": "全部消息已标为已读", "data": { "changed": 3 } }`
+
+- 修改时间：2026-12-10 13:40

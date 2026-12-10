@@ -208,3 +208,57 @@ INSERT INTO yao_comment (yao_playlist_id, yao_user_id, yao_content, yao_like_cou
 ```
 
 ---
+
+## 2026-12-07 13:51 作者账号昵称调整
+
+```sql
+-- 作者账号昵称由「药恩祈」改为「总有-喵计」；评论接口通过 JOIN 用户表取昵称，历史评论同步生效
+UPDATE yao_user SET yao_nickname = '总有-喵计' WHERE yao_username = 'yao_enqi';
+```
+
+backend/sql/yao_init.sql 中该账号的初始化昵称已同步改为「总有-喵计」，新机器重建后同样生效。
+
+---
+
+## 2026-12-07 14:16 首页热门推荐 8 个歌单标题/播放量/标签调整
+
+```sql
+-- 按参考截图更新首页热门推荐展示的 8 个歌单（封面图 yao_cover_1~8 同步替换）
+UPDATE yao_playlist SET yao_title = '助眠辑 | 自然音，伴灵动乐符萦绕耳畔', yao_play_count = 30850000, yao_tags = '助眠,自然音' WHERE yao_id = 1;
+UPDATE yao_playlist SET yao_title = '【妖气弥漫】那些妖异的古风歌曲', yao_play_count = 25170000, yao_tags = '古风,妖异' WHERE yao_id = 2;
+UPDATE yao_playlist SET yao_title = '喜欢 合适 在一起 是三件事', yao_play_count = 34340000, yao_tags = '情感,治愈' WHERE yao_id = 3;
+UPDATE yao_playlist SET yao_title = '【节奏控】一听就上瘾的惊艳女声', yao_play_count = 25910000, yao_tags = '节奏,女声' WHERE yao_id = 4;
+UPDATE yao_playlist SET yao_title = '失眠焦虑必备|坚持不到5分钟你就能睡着！15分钟助眠冥...', yao_play_count = 3681, yao_tags = '电台节目,助眠' WHERE yao_id = 5;
+UPDATE yao_playlist SET yao_title = '好听到爆的伤感歌曲合集（评论过万）', yao_play_count = 80150000, yao_tags = '伤感,合集' WHERE yao_id = 6;
+UPDATE yao_playlist SET yao_title = '海鸥-宋冬野版', yao_play_count = 68538, yao_tags = '电台节目,民谣' WHERE yao_id = 7;
+UPDATE yao_playlist SET yao_title = '你有多久，没有好好感受过自己的呼吸了？', yao_play_count = 123, yao_tags = '电台节目,呼吸' WHERE yao_id = 10;
+```
+
+---
+
+## 2026-12-10 13:40 新增站内消息表 yao_message
+
+```sql
+CREATE TABLE IF NOT EXISTS yao_message (
+  yao_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '消息主键',
+  yao_user_id INT UNSIGNED NOT NULL COMMENT '接收用户 id',
+  yao_type VARCHAR(20) NOT NULL DEFAULT 'system' COMMENT 'comment/like/follow/system',
+  yao_title VARCHAR(100) NOT NULL COMMENT '消息标题',
+  yao_content VARCHAR(300) NOT NULL COMMENT '消息内容',
+  yao_link VARCHAR(200) NOT NULL DEFAULT '' COMMENT '跳转地址',
+  yao_is_read TINYINT NOT NULL DEFAULT 0 COMMENT '0未读 1已读',
+  yao_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '生成时间',
+  PRIMARY KEY (yao_id),
+  KEY yao_idx_user (yao_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='站内消息表';
+
+INSERT INTO yao_message (yao_user_id, yao_type, yao_title, yao_content, yao_link, yao_is_read, yao_created_at) VALUES
+(2,'comment','云音乐管理员 评论了你的歌单','这个歌单太适合睡前听了，已经加入我的收藏。','detail.html?id=3',0,'2026-12-10 09:20:00'),
+(2,'like','音乐爱好者 赞了你的评论','“从磁带听到 CD，那些年我们循环过的华语金曲都在这儿。”','detail.html?id=1',0,'2026-12-10 08:05:00'),
+(2,'system','歌单审核通过','你创建的歌单《海鸥-宋冬野版》已通过审核，现已公开展示。','',0,'2026-12-09 21:40:00'),
+(2,'follow','小雨 关注了你','小雨 成为了你的粉丝，去看看 TA 的歌单吧。','detail.html?id=6',1,'2026-12-09 18:12:00'),
+(2,'comment','沉默是金 评论了你的歌单','今晚单曲循环了，越听越有味道。','detail.html?id=4',1,'2026-12-08 22:31:00'),
+(2,'like','露娜 赞了你的歌单','你的歌单《海鸥-宋冬野版》收到了 1 个赞。','detail.html?id=1',1,'2026-12-08 10:02:00'),
+(2,'system','黑胶VIP 权益到账','你的黑胶VIP会员权益已到账，有效期至 2027-12-31。','',1,'2026-12-07 09:00:00'),
+(2,'comment','摇滚青年 回复了你的评论','同感，副歌部分太顶了！','detail.html?id=8',1,'2026-12-06 20:15:00');
+```

@@ -1,0 +1,218 @@
+/* 姓名：药恩祈 | 学号：24001010631 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash */
+
+.yao_msg_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 18px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.yao_msg_heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.yao_msg_readall {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #d9d9d9;
+  border-radius: 15px;
+  background: #fff;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yao_msg_readall:hover {
+  border-color: #c20c0c;
+  color: #c20c0c;
+}
+
+.yao_msg_tabs {
+  display: flex;
+  gap: 28px;
+  padding: 16px 0 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.yao_msg_tab {
+  position: relative;
+  padding: 0 2px 12px;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+.yao_msg_tab:hover {
+  color: #c20c0c;
+}
+
+.yao_msg_tab.is-active {
+  color: #c20c0c;
+  font-weight: 700;
+}
+
+.yao_msg_tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #c20c0c;
+}
+
+.yao_msg_cnt {
+  display: none;
+  min-width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  color: #999;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 16px;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.yao_msg_cnt.is-on {
+  display: inline-block;
+}
+
+.yao_msg_list {
+  min-height: 160px;
+}
+
+.yao_msg_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.yao_msg_item:hover {
+  background: #fafafa;
+}
+
+.yao_msg_icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yao_msg_icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yao_msg_icon--comment {
+  background: #e55a5a;
+}
+
+.yao_msg_icon--like {
+  background: #f0698f;
+}
+
+.yao_msg_icon--follow {
+  background: #5a8ee5;
+}
+
+.yao_msg_icon--system {
+  background: #9a9a9a;
+}
+
+.yao_msg_main {
+  flex: 1;
+  min-width: 0;
+}
+
+.yao_msg_top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.yao_msg_title {
+  font-size: 14px;
+  color: #333;
+}
+
+.yao_msg_item.is-unread .yao_msg_title {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.yao_msg_time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #b3b3b3;
+}
+
+.yao_msg_text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.7;
+}
+
+.yao_msg_dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #c20c0c;
+  opacity: 0;
+}
+
+.yao_msg_item.is-unread .yao_msg_dot {
+  opacity: 1;
+}
+
+.yao_msg_more {
+  margin: 22px auto 6px;
+  width: 140px;
+  height: 34px;
+  border: 1px solid #ddd;
+  border-radius: 17px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  line-height: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.yao_msg_more:hover {
+  border-color: #c20c0c;
+  color: #c20c0c;
+}
+
+.yao_msg_login {
+  padding: 70px 0;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+.yao_msg_login a {
+  color: #c20c0c;
+  text-decoration: underline;
+}

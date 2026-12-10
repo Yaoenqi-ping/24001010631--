@@ -85,8 +85,8 @@
 
   window.yao_formatCount = function (yao_num) {
     var yao_n = Number(yao_num) || 0;
-    if (yao_n >= 100000000) return (yao_n / 100000000).toFixed(1) + '亿';
-    if (yao_n >= 10000) return (yao_n / 10000).toFixed(1) + '万';
+    if (yao_n >= 100000000) return (yao_n / 100000000).toFixed(1).replace(/\.0$/, '') + '亿';
+    if (yao_n >= 100000) return (yao_n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
     return String(yao_n);
   };
 
@@ -99,6 +99,11 @@
 
   window.yao_avatarText = function (yao_name) {
     return (String(yao_name || '云').trim().charAt(0) || '云').toUpperCase();
+  };
+
+  // 是否为项目作者账号（展示本人头像）
+  window.yao_isOwner = function (yao_user) {
+    return !!yao_user && (yao_user.username === 'yao_enqi' || yao_user.nickname === '总有-喵计');
   };
 
   /* ==================== 本地封面图（从参考截图提取） ==================== */
@@ -153,11 +158,15 @@
     var yao_user = window.yao_getUser();
     var yao_userHtml = '';
     if (yao_user) {
+      var yao_avatarHtml = window.yao_isOwner(yao_user)
+        ? '<img class="yao_hdr_avatar_img" src="' + yao_prefix + 'images/yao_avatar.jpg" alt="头像">'
+        : '<span class="yao_hdr_avatar" style="background:' + window.yao_escape(yao_user.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname || yao_user.username)) + '</span>';
       yao_userHtml =
         '<div class="yao_hdr_me" id="yao_hdr_me">' +
-          '<span class="yao_hdr_avatar" style="background:' + window.yao_escape(yao_user.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname || yao_user.username)) + '</span>' +
+          yao_avatarHtml +
           '<span>' + window.yao_escape(yao_user.nickname || yao_user.username) + '</span>' +
           '<div class="yao_hdr_menu">' +
+            '<a href="' + yao_prefix + 'message.html">我的消息</a>' +
             '<a href="' + yao_prefix + 'profile.html">个人中心</a>' +
             (Number(yao_user.role) === 1 ? '<a href="' + yao_prefix + 'admin/index.html">后台管理</a>' : '') +
             '<a href="javascript:void(0)" id="yao_hdr_logout">退出登录</a>' +
@@ -474,11 +483,8 @@
   /* ==================== 初始化 ==================== */
   function yao_init() {
     window.yao_mountHeader();
-    if (!window.YAO_NO_PLAYER) {
-      window.yao_mountPlayer();
-      yao_mountBackTop();
-    }
-    console.log('[公共脚本] 顶栏、页脚、播放器初始化完成');
+    yao_mountBackTop();
+    console.log('[公共脚本] 顶栏、页脚初始化完成');
   }
 
   if (document.readyState === 'loading') {

@@ -32,7 +32,7 @@ CREATE TABLE yao_user (
 INSERT INTO yao_user
 (yao_username, yao_password, yao_salt, yao_email, yao_nickname, yao_avatar_color, yao_role, yao_status, yao_created_at) VALUES
 ('admin',     'eb39cc41484503ce697f4536d6752a317beed4696d43accf8503a5f73037f30b', 'yao1000', 'admin@yaomusic.cn',  '云音乐管理员', 'linear-gradient(135deg,#f0663f,#a41010)', 1, 1, DATE_SUB(NOW(), INTERVAL 60 DAY)),
-('yao_enqi',  '1a6ce8c39538e1aa057da1c331889b1fbef10bbd117b6a58ffade460f410c1c8', 'yao1001', 'enqi@yaomusic.cn',   '药恩祈',       'linear-gradient(135deg,#8fb8ff,#3a5fcd)', 0, 1, DATE_SUB(NOW(), INTERVAL 20 DAY)),
+('yao_enqi',  '1a6ce8c39538e1aa057da1c331889b1fbef10bbd117b6a58ffade460f410c1c8', 'yao1001', 'enqi@yaomusic.cn',   '总有-喵计',     'linear-gradient(135deg,#8fb8ff,#3a5fcd)', 0, 1, DATE_SUB(NOW(), INTERVAL 20 DAY)),
 ('music_lover','157e7e0b8305991137dd352b3cce13335fd267f5d965842da3778a43c4055e06','yao1002', 'lover@yaomusic.cn',  '音乐爱好者',   'linear-gradient(135deg,#f7c56b,#d98418)', 0, 1, DATE_SUB(NOW(), INTERVAL 18 DAY)),
 ('xiaoyu',    '28cbd453803d8a3a81ce630ab76f92694e220b00106bb801f271d6d4f2935191', 'yao1003', 'xiaoyu@yaomusic.cn', '小雨',         'linear-gradient(135deg,#9ee0c4,#2f9e6f)', 0, 1, DATE_SUB(NOW(), INTERVAL 15 DAY)),
 ('chenmo',    '3b4a54b71528bbf4009ef7b65c41e877054110d84e2c86954ff629e9c2811c4e', 'yao1004', 'chenmo@yaomusic.cn', '沉默是金',     'linear-gradient(135deg,#c3b3f0,#6a4bbf)', 0, 1, DATE_SUB(NOW(), INTERVAL 12 DAY)),
@@ -79,16 +79,16 @@ CREATE TABLE yao_playlist (
 
 INSERT INTO yao_playlist
 (yao_title, yao_cover, yao_category_id, yao_play_count, yao_creator_id, yao_description, yao_tags, yao_created_at) VALUES
-('华语经典老歌：一代人的青春',        'linear-gradient(135deg,#f3b0a2 0%,#a33b2c 100%)', 1, 12845600, 1, '从磁带到CD，那些年我们循环过的华语金曲都在这儿。', '经典,回忆,华语', DATE_SUB(NOW(), INTERVAL 40 DAY)),
-('周杰伦精选集：青春的声音',          'linear-gradient(135deg,#a8c8f0 0%,#2d4f8a 100%)', 1, 9876543,  2, '从《晴天》到《稻香》，陪你走过整个青春。', '周杰伦,青春,流行', DATE_SUB(NOW(), INTERVAL 35 DAY)),
-('深夜emo必听：一个人的房间',        'linear-gradient(135deg,#8f9bb3 0%,#2b3040 100%)', 1, 4523871,  3, '夜深了，把情绪交给耳机，别交给眼泪。', '深夜,治愈,emo', DATE_SUB(NOW(), INTERVAL 30 DAY)),
-('摇滚不死：把音量开到最大',          'linear-gradient(135deg,#f28b82 0%,#8c1c13 100%)', 3, 3321456,  7, '鼓点落下的一瞬间，全世界都得让路。', '摇滚,热血,现场', DATE_SUB(NOW(), INTERVAL 26 DAY)),
-('民谣里的故事：南方与北方',          'linear-gradient(135deg,#dcc89f 0%,#7a5c2e 100%)', 4, 2876543,  8, '一把木吉他，唱尽了漂泊与故乡。', '民谣,故事,旅行', DATE_SUB(NOW(), INTERVAL 22 DAY)),
-('电子电音派对：今晚不睡觉',          'linear-gradient(135deg,#a5e3ff 0%,#0d5c8a 100%)', 5, 2198765,  5, '低音轰炸，从日落蹦到日出。', '电子,派对,蹦迪', DATE_SUB(NOW(), INTERVAL 18 DAY)),
-('说唱新势力：中文也可以很炸',        'linear-gradient(135deg,#f6c667 0%,#a35c05 100%)', 6, 1987654,  6, '押韵不是目的，态度才是。', '说唱,新歌,态度', DATE_SUB(NOW(), INTERVAL 14 DAY)),
+('助眠辑 | 自然音，伴灵动乐符萦绕耳畔',        'linear-gradient(135deg,#f3b0a2 0%,#a33b2c 100%)', 1, 30850000, 1, '从磁带到CD，那些年我们循环过的华语金曲都在这儿。', '助眠,自然音', DATE_SUB(NOW(), INTERVAL 40 DAY)),
+('【妖气弥漫】那些妖异的古风歌曲',          'linear-gradient(135deg,#a8c8f0 0%,#2d4f8a 100%)', 1, 25170000,  2, '从《晴天》到《稻香》，陪你走过整个青春。', '古风,妖异', DATE_SUB(NOW(), INTERVAL 35 DAY)),
+('喜欢 合适 在一起 是三件事',        'linear-gradient(135deg,#8f9bb3 0%,#2b3040 100%)', 1, 34340000,  3, '夜深了，把情绪交给耳机，别交给眼泪。', '情感,治愈', DATE_SUB(NOW(), INTERVAL 30 DAY)),
+('【节奏控】一听就上瘾的惊艳女声',          'linear-gradient(135deg,#f28b82 0%,#8c1c13 100%)', 3, 25910000,  7, '鼓点落下的一瞬间，全世界都得让路。', '节奏,女声', DATE_SUB(NOW(), INTERVAL 26 DAY)),
+('失眠焦虑必备|坚持不到5分钟你就能睡着！15分钟助眠冥...',          'linear-gradient(135deg,#dcc89f 0%,#7a5c2e 100%)', 4, 3681,  8, '一把木吉他，唱尽了漂泊与故乡。', '电台节目,助眠', DATE_SUB(NOW(), INTERVAL 22 DAY)),
+('好听到爆的伤感歌曲合集（评论过万）',          'linear-gradient(135deg,#a5e3ff 0%,#0d5c8a 100%)', 5, 80150000,  5, '低音轰炸，从日落蹦到日出。', '伤感,合集', DATE_SUB(NOW(), INTERVAL 18 DAY)),
+('海鸥-宋冬野版',        'linear-gradient(135deg,#f6c667 0%,#a35c05 100%)', 6, 68538,  6, '押韵不是目的，态度才是。', '电台节目,民谣', DATE_SUB(NOW(), INTERVAL 14 DAY)),
 ('古风一曲入梦：江湖与长安',          'linear-gradient(135deg,#c9e4d0 0%,#3f6b52 100%)', 7, 1765432,  3, '一壶浊酒，一袭白衣，一曲江湖。', '古风,国风,江湖', DATE_SUB(NOW(), INTERVAL 10 DAY)),
 ('轻音乐助眠：给大脑放个假',          'linear-gradient(135deg,#cfd9f2 0%,#4a5b8c 100%)', 8, 1543210,  9, '没有歌词，只有安静。', '轻音乐,助眠,放松', DATE_SUB(NOW(), INTERVAL 8 DAY)),
-('华语新歌速递：本周上新',            'linear-gradient(135deg,#ffd0c2 0%,#c4472a 100%)', 1, 1321098,  2, '每周一更新，第一时间听见华语新声。', '新歌,华语,速递', DATE_SUB(NOW(), INTERVAL 6 DAY)),
+('你有多久，没有好好感受过自己的呼吸了？',            'linear-gradient(135deg,#ffd0c2 0%,#c4472a 100%)', 1, 123,  2, '每周一更新，第一时间听见华语新声。', '电台节目,呼吸', DATE_SUB(NOW(), INTERVAL 6 DAY)),
 ('流行热歌榜：耳朵会循环',            'linear-gradient(135deg,#f7b7d8 0%,#9e2863 100%)', 2, 1122334,  4, '一听就会，一放就上头。', '流行,热歌,循环', DATE_SUB(NOW(), INTERVAL 4 DAY)),
 ('治愈系钢琴：安静的午后',            'linear-gradient(135deg,#bfe6e0 0%,#2c7a70 100%)', 8, 998877,   9, '阳光落在琴键上，时间慢下来。', '钢琴,治愈,午后', DATE_SUB(NOW(), INTERVAL 2 DAY));
 
@@ -157,3 +157,30 @@ INSERT INTO yao_comment (yao_playlist_id, yao_user_id, yao_content, yao_like_cou
 (6, 3, '电音一响，烦恼全忘，今晚蹦到天亮。', 118, DATE_SUB(NOW(), INTERVAL 9 DAY)),
 (8, 4, '古风词写得真好，一曲入梦。', 97,  DATE_SUB(NOW(), INTERVAL 6 DAY)),
 (11, 2, '孤勇者循环一百遍，谁懂啊！', 386, DATE_SUB(NOW(), INTERVAL 2 DAY));
+
+
+-- ---------- 站内消息 ----------
+DROP TABLE IF EXISTS yao_message;
+
+CREATE TABLE yao_message (
+  yao_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '消息主键',
+  yao_user_id INT UNSIGNED NOT NULL COMMENT '接收用户 id',
+  yao_type VARCHAR(20) NOT NULL DEFAULT 'system' COMMENT 'comment/like/follow/system',
+  yao_title VARCHAR(100) NOT NULL COMMENT '消息标题',
+  yao_content VARCHAR(300) NOT NULL COMMENT '消息内容',
+  yao_link VARCHAR(200) NOT NULL DEFAULT '' COMMENT '跳转地址',
+  yao_is_read TINYINT NOT NULL DEFAULT 0 COMMENT '0未读 1已读',
+  yao_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '生成时间',
+  PRIMARY KEY (yao_id),
+  KEY yao_idx_user (yao_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='站内消息表';
+
+INSERT INTO yao_message (yao_user_id, yao_type, yao_title, yao_content, yao_link, yao_is_read, yao_created_at) VALUES
+(2,'comment','云音乐管理员 评论了你的歌单','这个歌单太适合睡前听了，已经加入我的收藏。','detail.html?id=3',0,'2026-12-10 09:20:00'),
+(2,'like','音乐爱好者 赞了你的评论','“从磁带听到 CD，那些年我们循环过的华语金曲都在这儿。”','detail.html?id=1',0,'2026-12-10 08:05:00'),
+(2,'system','歌单审核通过','你创建的歌单《海鸥-宋冬野版》已通过审核，现已公开展示。','',0,'2026-12-09 21:40:00'),
+(2,'follow','小雨 关注了你','小雨 成为了你的粉丝，去看看 TA 的歌单吧。','detail.html?id=6',1,'2026-12-09 18:12:00'),
+(2,'comment','沉默是金 评论了你的歌单','今晚单曲循环了，越听越有味道。','detail.html?id=4',1,'2026-12-08 22:31:00'),
+(2,'like','露娜 赞了你的歌单','你的歌单《海鸥-宋冬野版》收到了 1 个赞。','detail.html?id=1',1,'2026-12-08 10:02:00'),
+(2,'system','黑胶VIP 权益到账','你的黑胶VIP会员权益已到账，有效期至 2027-12-31。','',1,'2026-12-07 09:00:00'),
+(2,'comment','摇滚青年 回复了你的评论','同感，副歌部分太顶了！','detail.html?id=8',1,'2026-12-06 20:15:00');

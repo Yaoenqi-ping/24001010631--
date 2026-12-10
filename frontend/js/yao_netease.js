@@ -89,19 +89,52 @@
     var yao_html = '';
     yao_list.forEach(function (yao_item) {
       var yao_cover = yao_item.cover || 'linear-gradient(135deg,#d9b3b3,#8c3a3a)';
+      var yao_isRadio = String(yao_item.tags || '').indexOf('电台') > -1;
       yao_html += '<a class="yao_ne_card" href="detail.html?id=' + yao_item.id + '">' +
         '<div class="yao_ne_cover" style="' + window.yao_coverStyle(yao_item.id, yao_cover) + '">' +
           '<span class="yao_ne_play_count">♪ ' + window.yao_formatCount(yao_item.playCount) + '</span>' +
           '<span class="yao_ne_play_btn"></span>' +
         '</div>' +
-        '<p class="yao_ne_card_title" title="' + window.yao_escape(yao_item.title) + '">' + window.yao_escape(yao_item.title) + '</p>' +
-        '<p class="yao_ne_card_sub">' + window.yao_escape(yao_item.creatorName || '云村用户') + '</p>' +
+        '<p class="yao_ne_card_title yao_ne_card_title--hot" title="' + window.yao_escape(yao_item.title) + '">' +
+          (yao_isRadio ? '<span class="yao_ne_card_tag">电台节目</span>' : '') +
+          window.yao_escape(yao_item.title) +
+        '</p>' +
       '</a>';
     });
     yao_hotCards.innerHTML = yao_html;
   }
 
+  // 首页「华语」默认展示：按参考图固定的 8 个歌单及顺序
+  var yao_hotOrder = [1, 2, 3, 10, 4, 5, 6, 7];
+
+  function yao_renderCurated() {
+    window.yao_api('/playlist/list?page=1&size=50')
+      .then(function (yao_all) {
+        var yao_map = {};
+        yao_all.list.forEach(function (yao_item) { yao_map[yao_item.id] = yao_item; });
+        var yao_picked = [];
+        yao_hotOrder.forEach(function (yao_id) {
+          if (yao_map[yao_id]) yao_picked.push(yao_map[yao_id]);
+        });
+        if (yao_picked.length < 8) {
+          yao_all.list.forEach(function (yao_item) {
+            if (yao_picked.length < 8 && yao_hotOrder.indexOf(yao_item.id) === -1) yao_picked.push(yao_item);
+          });
+        }
+        yao_renderList(yao_picked.slice(0, 8));
+        console.log('[热门推荐] 精选渲染完成，共 ' + yao_picked.length + ' 条');
+      })
+      .catch(function (yao_err) {
+        console.error('[热门推荐] 接口失败，使用本地兜底数据', yao_err.message);
+        yao_renderFallback('华语');
+      });
+  }
+
   function yao_renderFromApi(yao_cat) {
+    if (yao_cat === '华语') {
+      yao_renderCurated();
+      return;
+    }
     var yao_categoryId = yao_catMap[yao_cat] || 1;
     window.yao_api('/playlist/list?page=1&size=8&categoryId=' + yao_categoryId)
       .then(function (yao_data) {
@@ -161,6 +194,7 @@
 
   /* ================= 横幅轮播 ================= */
   var yao_slides = document.querySelectorAll('.yao_ne_slide');
+  var yao_bgs = document.querySelectorAll('.yao_ne_banner_bg_img');
   var yao_dotsBox = document.getElementById('yao_ne_dots');
   var yao_banner = document.getElementById('yao_ne_banner');
   var yao_bannerIndex = 0;
@@ -170,6 +204,10 @@
     yao_bannerIndex = (yao_i + yao_slides.length) % yao_slides.length;
     for (var yao_i2 = 0; yao_i2 < yao_slides.length; yao_i2++) {
       yao_slides[yao_i2].classList.toggle('is-active', yao_i2 === yao_bannerIndex);
+    }
+    // 两侧背景与封面同步切换
+    for (var yao_i3 = 0; yao_i3 < yao_bgs.length; yao_i3++) {
+      yao_bgs[yao_i3].classList.toggle('is-active', yao_i3 === yao_bannerIndex);
     }
     var yao_dots = yao_dotsBox.querySelectorAll('.yao_ne_dot');
     for (var yao_j = 0; yao_j < yao_dots.length; yao_j++) {
@@ -223,15 +261,15 @@
   var yao_chartData = [
     {
       name: '飙升榜', theme: 1,
-      songs: ['Pale Moonlight', '慢冷', '江南雪', '呓得太逼真', '礼物', '成全', 'Sunburn', "Can't Take My Eyes off You", '情绪河流', '王座之上']
+      songs: ['情绪河流', '幻恋', '九分之三', '暗语', 'What Are We Now', '成全', 'The Summer Ends', '小熊（依然依然）', '无人知晓的我', '谢谢一辈子']
     },
     {
       name: '新歌榜', theme: 2,
-      songs: ['冬天又来临', '心动一半', '成全', '唤你子响', '25°C', 'DEPENDS', 'Pale Moonlight', '燃 (Live)', 'Light the night', '烂奇迹(不小心惹了上帝)']
+      songs: ['成全', '10000小时', '冬天又来临', '慌啥子嘛', '心动一半', '譬如我（枕头下发霉的梦）', '25°C', '情绪河流', 'Light the night', 'Kiss My Soul (I want you kiss...']
     },
     {
       name: '原创榜', theme: 3,
-      songs: ['25°C', '明媚的日子里', 'SNOWMAN', 'K21 Cypher: 波话歌', 'Broken Melody', '闺蜜们好', '半斤静话', '生如歌', 'ON调', '果女士']
+      songs: ['25°C', '明媚的日子里', 'SNOWMAN', 'K21 Cypher: 饶舌歌', 'Broken Melody', '闺蜜们好', '半斤醉话', '生如歌', 'ON调', '莱女士']
     }
   ];
 
@@ -290,6 +328,28 @@
     });
     yao_topBtn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  /* ================= 头像菜单：退出登录 ================= */
+  var yao_logout = document.getElementById('yao_ne_logout');
+  if (yao_logout) {
+    yao_logout.addEventListener('click', function () {
+      window.yao_clearAuth();
+      window.yao_toast('已退出登录');
+      setTimeout(function () {
+        location.href = 'index.html';
+      }, 400);
+    });
+  }
+  /* ================= 头像菜单：未读消息角标 ================= */
+  var yao_msgBadge = document.getElementById('yao_ne_msgBadge');
+  if (yao_msgBadge && window.yao_getToken()) {
+    window.yao_api('/message/list?size=1').then(function (yao_data) {
+      var yao_unread = Number(yao_data && yao_data.unread) || 0;
+      yao_msgBadge.textContent = yao_unread > 99 ? '99+' : yao_unread;
+      yao_msgBadge.style.display = yao_unread > 0 ? '' : 'none';
+    }).catch(function (yao_err) {
+      console.error('[消息角标]', yao_err);
     });
   }
 })();

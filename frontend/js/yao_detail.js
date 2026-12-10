@@ -23,8 +23,11 @@
   function yao_renderComments(yao_comments) {
     if (!yao_comments.length) return '<div class="yao_empty">还没有评论，来抢沙发吧～</div>';
     return yao_comments.map(function (yao_c) {
+      var yao_avatar = window.yao_isOwner(yao_c)
+        ? '<img class="yao_comment_avatar_img" src="images/yao_avatar.jpg" alt="头像">'
+        : '<span class="yao_comment_avatar" style="background:' + window.yao_escape(yao_c.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_c.nickname)) + '</span>';
       return '<div class="yao_comment_item">' +
-        '<span class="yao_comment_avatar" style="background:' + window.yao_escape(yao_c.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_c.nickname)) + '</span>' +
+        yao_avatar +
         '<div class="yao_comment_body">' +
           '<div class="yao_comment_meta"><strong>' + window.yao_escape(yao_c.nickname || '匿名用户') + '</strong>' + window.yao_escape(yao_c.createdAt) + '</div>' +
           '<div class="yao_comment_text">' + window.yao_escape(yao_c.content) + '</div>' +

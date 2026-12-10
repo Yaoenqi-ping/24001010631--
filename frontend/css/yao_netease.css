@@ -240,12 +240,35 @@ button {
   position: relative;
   height: 285px;
   overflow: hidden;
-  background: #2b2528;
+  background: #2b2f36;
+}
+
+/* 左右两侧背景：当前封面的模糊放大版本，随轮播切换 */
+.yao_ne_banner_bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.yao_ne_banner_bg_img {
+  position: absolute;
+  inset: -80px;
+  background-position: center center;
+  background-size: cover;
+  filter: blur(42px) brightness(0.9) saturate(1.05);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.yao_ne_banner_bg_img.is-active {
+  opacity: 1;
 }
 
 .yao_ne_banner_inner {
   position: relative;
   height: 285px;
+  z-index: 2;
 }
 
 .yao_ne_slides {
@@ -267,73 +290,13 @@ button {
   visibility: visible;
 }
 
-.yao_ne_slide--1 {
-  background:
-    radial-gradient(circle at 68% 38%, rgba(255, 255, 255, 0.18) 0 18%, transparent 19%),
-    linear-gradient(110deg, #6d5965 0%, #4a3944 38%, #2a2328 72%, #171416 100%);
-}
-
-.yao_ne_slide--2 {
-  background: linear-gradient(110deg, #e3d0b8 0%, #d5bfa3 46%, #a8927a 78%, #7d6a57 100%);
-}
-
-.yao_ne_slide--3 {
-  background:
-    radial-gradient(circle at 22% 62%, rgba(255, 255, 255, 0.14) 0 14%, transparent 15%),
-    linear-gradient(110deg, #6a1010 0%, #a91717 48%, #4b0808 100%);
-}
-
-.yao_ne_slide--4 {
-  background:
-    radial-gradient(circle at 76% 30%, rgba(255, 255, 255, 0.12) 0 12%, transparent 13%),
-    linear-gradient(110deg, #123a3c 0%, #1d5b56 55%, #0b1f21 100%);
-}
-
-.yao_ne_slide_text {
-  position: absolute;
-  left: 58px;
-  top: 62px;
-  display: flex;
-  flex-direction: column;
-  color: #fff;
-}
-
-.yao_ne_slide--2 .yao_ne_slide_text {
-  color: #2e3a4f;
-}
-
-.yao_ne_slide_kicker {
-  font-size: 12px;
-  letter-spacing: 4px;
-  opacity: 0.85;
-}
-
-.yao_ne_slide_title {
-  margin-top: 10px;
-  font-size: 46px;
-  font-weight: 700;
-  letter-spacing: 6px;
-  line-height: 1.15;
-  font-family: "Times New Roman", Georgia, "Microsoft YaHei", serif;
-}
-
-.yao_ne_slide_no {
-  margin-top: -4px;
-  font-size: 64px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 1;
-}
-
-.yao_ne_slide_no sup {
-  font-size: 24px;
-}
-
-.yao_ne_slide_desc {
-  margin-top: 14px;
-  font-size: 13px;
-  letter-spacing: 2px;
-  opacity: 0.8;
+.yao_ne_slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* 完整显示封面，不裁切放大；空白处由同图模糊背景衔接 */
+  object-fit: contain;
+  object-position: left center;
 }
 
 .yao_ne_banner_arrow {
@@ -347,6 +310,7 @@ button {
   color: rgba(255, 255, 255, 0.75);
   text-align: center;
   z-index: 6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
   transition: color 0.2s;
 }
 
@@ -355,11 +319,22 @@ button {
 }
 
 .yao_ne_banner_arrow--left {
-  left: 0;
+  left: -64px;
 }
 
 .yao_ne_banner_arrow--right {
-  right: 262px;
+  right: -64px;
+}
+
+/* 视口较窄时两侧余量不足，箭头收回到封面内侧，避免被裁掉 */
+@media (max-width: 1150px) {
+  .yao_ne_banner_arrow--left {
+    left: 10px;
+  }
+
+  .yao_ne_banner_arrow--right {
+    right: 264px;
+  }
 }
 
 /* 右侧下载面板 */
@@ -380,7 +355,7 @@ button {
   height: 150px;
   border-radius: 3px;
   overflow: hidden;
-  background: linear-gradient(135deg, #7d0d0d, #b51b17 55%, #590808);
+  background: #3a0a0a url('../images/banners/yao_download_promo.webp') center center / cover no-repeat;
 }
 
 .yao_ne_promo_tag {
@@ -391,57 +366,6 @@ button {
   font-size: 9px;
   letter-spacing: 1px;
   color: rgba(255, 255, 255, 0.9);
-}
-
-.yao_ne_promo_screen {
-  position: absolute;
-  left: 50%;
-  top: 28px;
-  margin-left: -78px;
-  width: 156px;
-  height: 80px;
-  border-radius: 2px;
-  background: linear-gradient(160deg, #5e0b0b, #2c0505);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-}
-
-.yao_ne_promo_disc {
-  position: absolute;
-  left: 50%;
-  top: 16px;
-  margin-left: -24px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  background: radial-gradient(circle at 40% 35%, #e04a3d, #6b0b0b 70%);
-}
-
-.yao_ne_promo_device {
-  position: absolute;
-  bottom: 8px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #3d0808, #1c0303);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.yao_ne_promo_device--1 {
-  left: 12px;
-  width: 30px;
-  height: 34px;
-}
-
-.yao_ne_promo_device--2 {
-  left: 50%;
-  margin-left: -34px;
-  width: 68px;
-  height: 42px;
-}
-
-.yao_ne_promo_device--3 {
-  right: 12px;
-  width: 30px;
-  height: 30px;
 }
 
 .yao_ne_download_btn {
@@ -634,17 +558,6 @@ button {
   pointer-events: none;
 }
 
-.yao_ne_cover_big {
-  position: absolute;
-  left: 12px;
-  top: 46px;
-  z-index: 2;
-  font-size: 30px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
-  letter-spacing: 2px;
-}
-
 .yao_ne_cover--radar {
   background:
     radial-gradient(circle at 62% 40%, rgba(255, 255, 255, 0.35) 0 12%, transparent 13%),
@@ -707,11 +620,11 @@ button {
 .yao_ne_card_tag {
   display: inline-block;
   margin-right: 4px;
-  padding: 0 2px;
+  padding: 0 3px;
   font-size: 10px;
   line-height: 14px;
-  color: #d33a31;
-  border: 1px solid #d33a31;
+  color: #fff;
+  background: #d33a31;
   border-radius: 2px;
   vertical-align: 1px;
 }
@@ -761,14 +674,19 @@ button {
   text-decoration: underline;
 }
 
+/* 热门推荐卡片标题：允许最多 3 行 */
+.yao_ne_card_title--hot {
+  height: auto;
+  max-height: 60px;
+}
+
 .yao_ne_card_sub {
   margin-top: 2px;
   font-size: 12px;
   line-height: 18px;
   color: #999;
-  white-space: nowrap;
+  max-height: 36px;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* 每日推荐日历卡片 */
@@ -1091,10 +1009,7 @@ button {
   height: 84px;
   flex-shrink: 0;
   border-radius: 4px;
-  background:
-    radial-gradient(circle at 50% 42%, #f4e7d8 0 26%, transparent 27%),
-    radial-gradient(circle at 38% 30%, #e9c9a0 0 8%, transparent 9%),
-    linear-gradient(160deg, #d9c9b5, #b49d84);
+  background: url('../images/yao_avatar.jpg') center center / cover no-repeat;
 }
 
 .yao_ne_user_info {
@@ -1221,33 +1136,23 @@ button {
 }
 
 .yao_ne_singer_photo--1 {
-  background:
-    radial-gradient(circle at 50% 34%, #d8c3a8 0 26%, transparent 27%),
-    linear-gradient(160deg, #2f5a4c, #173028);
+  background: url('../images/artists/yao_singer_1.webp') center center / cover no-repeat;
 }
 
 .yao_ne_singer_photo--2 {
-  background:
-    radial-gradient(circle at 50% 34%, #efd9c6 0 26%, transparent 27%),
-    linear-gradient(160deg, #f3f1ee, #d8d2cc);
+  background: url('../images/artists/yao_singer_2.webp') center center / cover no-repeat;
 }
 
 .yao_ne_singer_photo--3 {
-  background:
-    radial-gradient(circle at 50% 34%, #e2c9ad 0 26%, transparent 27%),
-    linear-gradient(160deg, #4a4038, #211c18);
+  background: url('../images/artists/yao_singer_3.webp') center center / cover no-repeat;
 }
 
 .yao_ne_singer_photo--4 {
-  background:
-    radial-gradient(circle at 50% 34%, #d5b997 0 26%, transparent 27%),
-    linear-gradient(160deg, #565a52, #262a24);
+  background: url('../images/artists/yao_singer_4.webp') center center / cover no-repeat;
 }
 
 .yao_ne_singer_photo--5 {
-  background:
-    radial-gradient(circle at 50% 34%, #e6d2ba 0 26%, transparent 27%),
-    linear-gradient(160deg, #6b5b4e, #2d2621);
+  background: url('../images/artists/yao_singer_5.webp') center center / cover no-repeat;
 }
 
 .yao_ne_singer_text {
@@ -1493,6 +1398,92 @@ button {
   display: inline-block;
 }
 
+/* ===== 顶栏头像下拉菜单 ===== */
+.yao_ne_userbox {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.yao_ne_usermenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 200px;
+  padding: 8px 0;
+  background: #262626;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 30;
+}
+
+/* 悬停桥接区，避免鼠标从头像移入菜单时菜单消失 */
+.yao_ne_usermenu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+
+.yao_ne_userbox:hover .yao_ne_usermenu,
+.yao_ne_userbox:focus-within .yao_ne_usermenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.yao_ne_usermenu a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: #d5d5d5;
+}
+
+.yao_ne_usermenu a:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.yao_ne_usermenu svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 16px;
+  fill: none;
+  stroke: #c5c5c5;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yao_ne_usermenu a:hover svg {
+  stroke: #fff;
+}
+
+.yao_ne_usermenu_badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #e34242;
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.yao_ne_usermenu .is-sep {
+  margin-top: 8px;
+  border-top: 1px solid #3a3a3a;
+}
+
 /* ===== 页脚站点导航（首页入口聚合） ===== */
 .yao_ne_footer_nav {
   display: flex;
@@ -1514,21 +1505,28 @@ button {
 
 /* ===== 从参考截图提取的本地封面图（个性化推荐 / 新碟上架） ===== */
 .yao_ne_cover--radar {
-  background-image: url('../images/covers/yao_cover_1.webp');
+  background-image: url('../images/covers/yao_personal_1.webp');
   background-size: cover;
   background-position: center;
 }
 
 .yao_ne_cover--msg {
-  background-image: url('../images/covers/yao_cover_9.webp');
+  background-image: url('../images/covers/yao_personal_2.webp');
   background-size: cover;
   background-position: center;
 }
 
 .yao_ne_cover--pain {
-  background-image: url('../images/covers/yao_cover_10.webp');
+  background-image: url('../images/covers/yao_personal_3.webp');
   background-size: cover;
   background-position: center;
+}
+
+/* 这三张封面自带底部播放量遮罩，关闭页面叠加的渐变，避免重复变暗 */
+.yao_ne_cover--radar::after,
+.yao_ne_cover--msg::after,
+.yao_ne_cover--pain::after {
+  display: none;
 }
 
 .yao_ne_album_art--1 {

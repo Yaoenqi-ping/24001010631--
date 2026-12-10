@@ -9,7 +9,6 @@
 
 body.yao_page_body {
   min-width: 1040px;
-  padding-bottom: 78px;
   font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
   font-size: 13px;
   color: #333;
@@ -1503,11 +1502,6 @@ body.yao_page_body {
   background: rgba(160, 20, 20, 0.95);
 }
 
-/* 首页沿用发现页 body，为底部播放条留出空间 */
-body.yao_ne_body {
-  padding-bottom: 78px;
-}
-
 /* ==================== 动画 ==================== */
 @keyframes yao_spin {
   from { transform: rotate(0deg); }
@@ -1552,4 +1546,42 @@ body.yao_ne_body {
 
 .yao_back_top:hover {
   background: #a50a0a;
+}
+
+/* ===== 作者本人头像图片 ===== */
+.yao_hdr_avatar_img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #555;
+}
+
+.yao_profile_avatar_img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.yao_comment_avatar_img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
+
+.yao_ne_avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }

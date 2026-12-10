@@ -34,7 +34,9 @@
     var yao_commentHtml = yao_data.comments.length
       ? yao_data.comments.map(function (yao_c) {
           return '<div class="yao_comment_item">' +
-            '<span class="yao_comment_avatar" style="background:' + window.yao_escape(yao_user.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname)) + '</span>' +
+            (window.yao_isOwner(yao_user)
+              ? '<img class="yao_comment_avatar_img" src="images/yao_avatar.jpg" alt="头像">'
+              : '<span class="yao_comment_avatar" style="background:' + window.yao_escape(yao_user.avatarColor || '#c20c0c') + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname)) + '</span>') +
             '<div class="yao_comment_body">' +
               '<div class="yao_comment_meta">评论于《' + window.yao_escape(yao_c.playlistTitle) + '》 · ' + window.yao_escape(yao_c.createdAt) + '</div>' +
               '<div class="yao_comment_text">' + window.yao_escape(yao_c.content) + '</div>' +
@@ -49,10 +51,14 @@
         }).join('')
       : '<div class="yao_empty">还没有收藏歌曲，在播放条点击 ♥ 即可收藏</div>';
 
+    var yao_avatarHtml = window.yao_isOwner(yao_user)
+      ? '<img class="yao_profile_avatar_img" src="images/yao_avatar.jpg" alt="总有-喵计的头像">'
+      : '<span class="yao_profile_avatar" style="background:' + window.yao_escape(yao_user.avatarColor) + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname)) + '</span>';
+
     yao_panel.innerHTML =
       '<div class="yao_crumb"><a href="index.html">首页</a> &gt; 个人中心</div>' +
       '<div class="yao_profile_top">' +
-        '<span class="yao_profile_avatar" style="background:' + window.yao_escape(yao_user.avatarColor) + '">' + window.yao_escape(window.yao_avatarText(yao_user.nickname)) + '</span>' +
+        yao_avatarHtml +
         '<div>' +
           '<div class="yao_profile_name">' + window.yao_escape(yao_user.nickname) + (Number(yao_user.role) === 1 ? ' <span class="yao_detail_tag">管理员</span>' : '') + '</div>' +
           '<div class="yao_profile_sub">账号：' + window.yao_escape(yao_user.username) + ' · 邮箱：' + window.yao_escape(yao_user.email || '未填写') + '<br>注册时间：' + window.yao_escape(yao_user.createdAt) + '</div>' +

@@ -33,7 +33,18 @@
           <input class="yao_ne_search_input" id="yao_ne_searchKw" type="text" placeholder="周杰伦 晴天 孤勇者" autocomplete="off">
         </form>
         <a class="yao_ne_creator" href="admin/index.html">创作者中心</a>
-        <a class="yao_ne_avatar" href="profile.html" title="个人中心"></a>
+        <div class="yao_ne_userbox">
+          <a class="yao_ne_avatar" href="profile.html" title="个人中心"><img src="images/yao_avatar.jpg" alt="头像"></a>
+          <div class="yao_ne_usermenu">
+            <a href="profile.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>我的主页</a>
+            <a href="message.html"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>我的消息<span class="yao_ne_usermenu_badge" id="yao_ne_msgBadge" style="display:none">0</span></a>
+            <a href="profile.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="4.5"/><path d="M9.2 13.4 8 21l4-2.2L16 21l-1.2-7.6"/></svg>我的等级</a>
+            <a href="javascript:void(0)"><svg viewBox="0 0 24 24"><path d="M3 9l3-4h12l3 4-9 10z"/><path d="M3 9h18"/></svg>VIP会员</a>
+            <a class="is-sep" href="javascript:void(0)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>个人设置</a>
+            <a href="javascript:void(0)"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>实名认证</a>
+            <a class="is-sep" href="javascript:void(0)" id="yao_ne_logout"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.5 6.5a7.5 7.5 0 1 0 11 0"/></svg>退出</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -52,39 +63,35 @@
 
   <!-- ================= 轮播横幅 ================= -->
   <section class="yao_ne_banner" id="yao_ne_banner">
+    <!-- 左右两侧背景：随封面同步切换的模糊放大图 -->
+    <div class="yao_ne_banner_bg" aria-hidden="true">
+      <span class="yao_ne_banner_bg_img is-active" style="background-image:url('images/banners/yao_banner_1.jpg')"></span>
+      <span class="yao_ne_banner_bg_img" style="background-image:url('images/banners/yao_banner_2.jpg')"></span>
+      <span class="yao_ne_banner_bg_img" style="background-image:url('images/banners/yao_banner_3.jpg')"></span>
+      <span class="yao_ne_banner_bg_img" style="background-image:url('images/banners/yao_banner_4.jpg')"></span>
+      <span class="yao_ne_banner_bg_img" style="background-image:url('images/banners/yao_banner_5.jpg')"></span>
+      <span class="yao_ne_banner_bg_img" style="background-image:url('images/banners/yao_banner_6.jpg')"></span>
+    </div>
+
     <div class="yao_ne_wrap yao_ne_banner_inner">
       <div class="yao_ne_slides">
-        <div class="yao_ne_slide yao_ne_slide--1 is-active">
-          <div class="yao_ne_slide_text">
-            <span class="yao_ne_slide_kicker">25th ANNIVERSARY</span>
-            <span class="yao_ne_slide_title">VINIDA&nbsp;WONG</span>
-            <span class="yao_ne_slide_no">25<sup>th</sup></span>
-            <span class="yao_ne_slide_desc">王心凌 · 出道二十五周年纪念单曲</span>
-          </div>
+        <div class="yao_ne_slide is-active">
+          <img src="images/banners/yao_banner_1.jpg" alt="我不准你忘 - 李荣浩">
         </div>
-
-        <div class="yao_ne_slide yao_ne_slide--2">
-          <div class="yao_ne_slide_text">
-            <span class="yao_ne_slide_kicker">周传雄 全新单曲</span>
-            <span class="yao_ne_slide_title">相见恨早</span>
-            <span class="yao_ne_slide_desc">Str Chou · 2026 全新创作</span>
-          </div>
+        <div class="yao_ne_slide">
+          <img src="images/banners/yao_banner_2.jpg" alt="慢冷 - 梁静茹">
         </div>
-
-        <div class="yao_ne_slide yao_ne_slide--3">
-          <div class="yao_ne_slide_text">
-            <span class="yao_ne_slide_kicker">本周推荐</span>
-            <span class="yao_ne_slide_title">新碟上架</span>
-            <span class="yao_ne_slide_desc">12 张新专辑 · 一次听个够</span>
-          </div>
+        <div class="yao_ne_slide">
+          <img src="images/banners/yao_banner_3.jpg" alt="隐响 - 徐佳莹">
         </div>
-
-        <div class="yao_ne_slide yao_ne_slide--4">
-          <div class="yao_ne_slide_text">
-            <span class="yao_ne_slide_kicker">每晚 22:00</span>
-            <span class="yao_ne_slide_title">云村电台</span>
-            <span class="yao_ne_slide_desc">深夜陪伴 · 听见每一种情绪</span>
-          </div>
+        <div class="yao_ne_slide">
+          <img src="images/banners/yao_banner_4.jpg" alt="不说 - 礼越">
+        </div>
+        <div class="yao_ne_slide">
+          <img src="images/banners/yao_banner_5.jpg" alt="座位 - MC光光 / Rapeter">
+        </div>
+        <div class="yao_ne_slide">
+          <img src="images/banners/yao_banner_6.jpg" alt="100%降雨 - 博仔LIT">
         </div>
       </div>
 
@@ -95,11 +102,6 @@
       <div class="yao_ne_download">
         <div class="yao_ne_promo">
           <span class="yao_ne_promo_tag">新碟上架</span>
-          <span class="yao_ne_promo_screen"></span>
-          <span class="yao_ne_promo_disc"></span>
-          <span class="yao_ne_promo_device yao_ne_promo_device--1"></span>
-          <span class="yao_ne_promo_device yao_ne_promo_device--2"></span>
-          <span class="yao_ne_promo_device yao_ne_promo_device--3"></span>
         </div>
         <div class="yao_ne_download_btn">
           <span class="yao_ne_download_icon">↓</span>
@@ -148,39 +150,29 @@
         <div class="yao_ne_cards">
           <a class="yao_ne_card yao_ne_card--calendar" href="javascript:void(0)">
             <div class="yao_ne_calendar">
-              <div class="yao_ne_calendar_head">星期四</div>
-              <div class="yao_ne_calendar_body"><span>3</span></div>
+              <div class="yao_ne_calendar_head">星期一</div>
+              <div class="yao_ne_calendar_body"><span>7</span></div>
             </div>
             <p class="yao_ne_card_title">每日歌曲推荐</p>
             <p class="yao_ne_card_sub">根据你的口味生成，每天6:00更新</p>
           </a>
 
           <a class="yao_ne_card" href="javascript:void(0)">
-            <div class="yao_ne_cover yao_ne_cover--radar">
-              <span class="yao_ne_cover_big">私人</span>
-              <span class="yao_ne_play_count">♪ 255.7万</span>
-              <span class="yao_ne_play_btn"></span>
-            </div>
+            <div class="yao_ne_cover yao_ne_cover--radar"></div>
             <p class="yao_ne_card_title">私人雷达</p>
             <p class="yao_ne_card_sub">猜你喜欢</p>
           </a>
 
           <a class="yao_ne_card" href="javascript:void(0)">
-            <div class="yao_ne_cover yao_ne_cover--msg">
-              <span class="yao_ne_play_count">♪ 41083</span>
-              <span class="yao_ne_play_btn"></span>
-            </div>
-            <p class="yao_ne_card_title">等你的消息好难 我先睡了。</p>
-            <p class="yao_ne_card_sub">最近常听</p>
+            <div class="yao_ne_cover yao_ne_cover--msg"></div>
+            <p class="yao_ne_card_title">从未欺骗你请信任我</p>
+            <p class="yao_ne_card_sub">最近在听</p>
           </a>
 
           <a class="yao_ne_card" href="javascript:void(0)">
-            <div class="yao_ne_cover yao_ne_cover--pain">
-              <span class="yao_ne_play_count">♪ 21.3万</span>
-              <span class="yao_ne_play_btn"></span>
-            </div>
-            <p class="yao_ne_card_title">爱止痛-痛苦说唱</p>
-            <p class="yao_ne_card_sub">根据常听推荐</p>
+            <div class="yao_ne_cover yao_ne_cover--pain"></div>
+            <p class="yao_ne_card_title">歌品大爆发！无限循环的丝滑RnB</p>
+            <p class="yao_ne_card_sub">有你常听的歌</p>
           </a>
         </div>
       </section>
